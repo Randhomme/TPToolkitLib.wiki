@@ -16,6 +16,9 @@ Each definition has properties defined by a name, a type and a value. You can fi
 ### String
 `String` is a single quoted string. The string can be empty depending on the property.
 
+### Vector3
+`Vector3` is made of 3 `Float` numbers.
+
 ## AIENTITYDEFINITION
 This section lists all the factories available for the AIENTITYDEFINITION, and their properties (name, type, value).
 
