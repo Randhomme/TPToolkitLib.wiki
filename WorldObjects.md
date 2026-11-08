@@ -21,25 +21,25 @@ This section lists all the factories available for the AIENTITYDEFINITION, and t
 
 ### DragonAI
 #### Default SightRange
-Type `Float`.
+`Float` type.
 
 ### GunAI
 #### Is Lobbing Gun
-Type `Bool`. `True` makes the gun usable as a lobbing gun (click on the gun icon, then on the etherium). Works better with `BulletAffectedByGravity` set to `True` in `GunCustomInfoFactory`.
+`Bool` type. `True` makes the gun usable as a lobbing gun (click on the gun icon, then on the etherium). Works better with `BulletAffectedByGravity` set to `True` in `GunCustomInfoFactory`.
 #### Is MineLaying Gun
-Type `Bool`. `True` makes it work like a starmine (click on the gun icon to launch). The gun will not rotate anymore. It doesn't really do anything else ...
+`Bool` type. `True` makes it work like a starmine (click on the gun icon to launch). The gun will not rotate anymore. It doesn't really do anything else ...
 #### Is TorpedoLauncher Gun
-Type `Bool`. `True` makes it work like a torpedo launcher. The gun only rotates horizontally, the reloading time starts as soon as the gun starts firing, and the gun will not be able to target some enemies, like dragons and islands.
+`Bool` type. `True` makes it work like a torpedo launcher. The gun only rotates horizontally, the reloading time starts as soon as the gun starts firing, and the gun will not be able to target some enemies, like dragons and islands.
 #### Is PointDefense Gun
-Type `Bool`.
+`Bool` type.
 
 ### IslandAI
 #### Default SightRange
-Type `Float`.
+`Float` type.
 
 ### MineAI
 #### Default SightRange
-Type `Float`.
+`Float` type.
 
 ### ShipAI
 
