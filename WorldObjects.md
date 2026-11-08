@@ -18,8 +18,12 @@ Float number
 ### GunAI
 
 ### IslandAI
+#### Default SightRange
+Float number
 
 ### MineAI
+#### Default SightRange
+Float number
 
 ### ShipAI
 
