@@ -16,7 +16,8 @@ Each definition has properties defined by a name, a type and a value. You can fi
 ### String
 `String` is a single quoted string. The string can be empty depending on the property.
 
-- Sound String : The value is the filename of the sound effect found in `SoundEffects` folder. The value can be an empty string.
+### Sound String
+The value is the filename of the sound effect found in `SoundEffects` folder. The value can be an empty string.
 
 ## AIENTITYDEFINITION
 This section lists all the factories available for the AIENTITYDEFINITION, and their properties (name, type, value).
