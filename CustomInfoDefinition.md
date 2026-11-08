@@ -1,1 +1,0 @@
-Here is the documentation about all the available factories for CustomInfoDefinition
