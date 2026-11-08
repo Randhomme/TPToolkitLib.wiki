@@ -12,6 +12,9 @@ This section lists all the factories available for the AIENTITYDEFINITION, and t
 
 ### DragonAI
 
+#### Default SightRange
+Float number
+
 ### GunAI
 
 ### IslandAI
