@@ -20,7 +20,7 @@ The names set in this section should match the name of the definitions.
 - CUSTOMINFODEFINITION
 
 Each definition has an `EntityType` of type `String`, and eventually a `FactoryType` of type `String`. If the `EntityType` is an empty string, there is no `FactoryType`.  
-Each definition has a specific list of available `FactoryType`. You can find the list further in the documentation for each definition.
+Each definition has a specific list of available `FactoryType`. You can find the list further down in the documentation for each definition.
 
 # Properties
 Each `FactoryType` has properties defined by a name, a type and a value. You can find details about the types below, as well as the expected values.
