@@ -1,21 +1,41 @@
-On this page, you will find informations about the data found inside world object files (.wot). The world object structure is as follow :
+On this page, you will find informations about the data found inside world object files (.wot).
+
+# Structure
+
+## Type
+`Type` on the first line.  
+It's a `String`, and it's the "name" of the world object. In vanilla, the `Type` is equal to the file name of the world object (`Ship_Navy_Torpedo` is in `Ship_Navy_Torpedo.wot`).
+
+## "Has" section
+`ConstData` section, 5 lines.  
+This section contains the `Type` for each definition of the world object. If the `Type` is empty, the world object doesn't have the definition (`HasPhysics String ''` means there is no `PHYSICSDEFINITION` in the world object).  
+The names set in this section should match the name of the definitions.
+
+## Definitions
+5 "definitions" can be found in the world object :
 - AIENTITYDEFINITION
 - RENDERENTITYDEFINITION
 - PHYSICSDEFINITION
 - COLLISIONDEFINITION
 - CUSTOMINFODEFINITION
 
+Each definition has an `EntityType` of type `String`, and eventually a `FactoryType` of type `String`. If the `EntityType` is an empty string, there is no `FactoryType`.  
+Each definition has a specific list of available `FactoryType`. You can find the list further in the documentation for each definition.
+
 # Properties
-Each definition has properties defined by a name, a type and a value. You can find details about the types below, as well as the expected values.
+Each `FactoryType` has properties defined by a name, a type and a value. You can find details about the types below, as well as the expected values.
 
 ## Float
 `Float` is a number between `-340282346638528860000000000000000000000` and `340282346638528860000000000000000000000`
+
+## Int
+`Int` is a number between `-2147483648` and `2147483647`
 
 ## String
 `String` is a single quoted string. The string can be empty depending on the property.
 
 ## Vector3
-`Vector3` is made of 3 `Float` numbers.
+`Vector3` is made of 3 `Float` numbers, written as follow : `( x, y, z )`.
 
 # AIENTITYDEFINITION
 This section lists all the factories available for the AIENTITYDEFINITION, and their properties (name, type, value).
