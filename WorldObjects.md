@@ -12,7 +12,7 @@ This section contains the `Type` for each definition of the world object. If the
 The names set in this section should match the name of the definitions.
 
 ## Definitions
-5 "definitions" can be found in the world object :
+5 different "definitions" can be found in the world object :
 - AIENTITYDEFINITION
 - RENDERENTITYDEFINITION
 - PHYSICSDEFINITION
