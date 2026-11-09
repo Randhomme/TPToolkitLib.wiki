@@ -25,6 +25,9 @@ Each definition has a specific list of available `FactoryType`. You can find the
 # Properties
 Each `FactoryType` has properties defined by a name, a type and a value. You can find details about the types below, as well as the expected values.
 
+## Bool
+`Bool` is a boolean, with a value equals to `True` or `False`.
+
 ## Float
 `Float` is a number between `-340282346638528860000000000000000000000` and `340282346638528860000000000000000000000`
 
@@ -43,36 +46,44 @@ This section lists all the factories available for the `AIENTITYDEFINITION`, and
 ## DragonAI
 
 ### Default SightRange
-`Float` type. The value defines how far it sees.
+`Float`  
+The value defines how far it sees.
 
 ## GunAI
 
 ### Is Lobbing Gun
-`Bool` type. `True` makes the gun usable as a lobbing gun (click on the gun icon, then on the etherium). Works better with `BulletAffectedByGravity` set to `True` in `GunCustomInfoFactory`.
+`Bool`  
+`True` makes the gun usable as a lobbing gun (click on the gun icon, then on the etherium). Works better with `BulletAffectedByGravity` set to `True` in `GunCustomInfoFactory`.
 
 ### Is MineLaying Gun
-`Bool` type. `True` makes it work like a starmine (click on the gun icon to launch). The gun will not rotate anymore. It doesn't really do anything else.
+`Bool`  
+`True` makes it work like a starmine (click on the gun icon to launch). The gun will not rotate anymore. It doesn't really do anything else.
 
 ### Is TorpedoLauncher Gun
-`Bool` type. `True` makes it work like a torpedo launcher. The gun only rotates horizontally, the reloading time starts as soon as the gun starts firing, and the gun will not be able to target some enemies, like dragons and islands.
+`Bool`  
+`True` makes it work like a torpedo launcher. The gun only rotates horizontally, the reloading time starts as soon as the gun starts firing, and the gun will not be able to target some enemies, like dragons and islands.
 
 ### Is PointDefense Gun
-`Bool` type. `True` makes the gun target close enemy projectiles (torpedos, mines). The gun will not respond to your commands anymore. It's not very useful with guns firing bullets that don't do anything to projectiles tho.
+`Bool`  
+`True` makes the gun target close enemy projectiles (torpedos, mines). The gun will not respond to your commands anymore. It's not very useful with guns firing bullets that don't do anything to projectiles tho.
 
 ## IslandAI
 
 ### Default SightRange
-`Float` type. The value defines how far it sees.
+`Float`  
+The value defines how far it sees.
 
 ## MineAI
 
 ### Default SightRange
-`Float` type. The value defines how far it sees.
+`Float`  
+The value defines how far it sees.
 
 ## ShipAI
 
 ### Default SightRange
-`Float` type. The value defines how far it sees. If the value goes far enough in the negatives, your ship will become invisible, creating a funny cinematic camera following your compass.
+`Float`  
+The value defines how far it sees. If the value goes far enough in the negatives, your ship will become invisible, creating a funny cinematic camera following your compass.
 
 ## SpaceAnimalAI
 No properties
@@ -89,10 +100,124 @@ This section lists all the factories available for the `RENDERENTITYDEFINITION`,
 ## RenderEntityFactory
 
 ### Distant
+`Bool`  
+`True` makes the object's visual to be in the background. The object stays on the world map but looks far.
+
+### Mesh Scene Name
+`String`  
+
 
 
 # PHYSICSDEFINITION
+This section lists all the factories available for the `PHYSICSDEFINITION`, and their properties (name, type, value).
 
 # COLLISIONDEFINITION
+This section lists all the factories available for the `COLLISIONDEFINITION`, and their properties (name, type, value).
+
+## BoundingRenderEntity
+
+### DetectionType
+`String`  
+The value cannot be empty and needs to be one of the following string :
+- BoundingRenderEntity
+- Null
+- OBBTree
+- Defensive WeaponFire
+- Attackable WeaponFire
+
+### ResponseType
+`String`  
+The value cannot be empty and needs to be one of the following string :
+- Static Object
+- Ship
+- Null
+- Space Object
+- Asteroid
+- Bullet
+- Defensive WeaponFire
+- Attackable WeaponFire
+
+### User defined sphere size
+`Bool`  
+`True` make it possible to define a sphere as collision, using a position and a radius.
+
+### LocalPosition
+`Vector3`  
+The position x y z of the user defined sphere. This property exists only if `User defined sphere size` is set to `True`.
+
+### Radius
+`Float`  
+The radius of the user defined sphere. This property exists only if `User defined sphere size` is set to `True`. It doesn't really make sense to have a negative value, but it's still technically allowed (the resulting sphere might be weird).
+
+### UserDefinedBoundingBoxExtents
+`Bool`  
+`True` make it possible to define a bounding box as collision, using 2 `Vector3`.
+
+### MinExtents
+`Vector3`  
+The first vector defining the custom bounding box. This property exists only if `UserDefinedBoundingBoxExtents` is set to `True`.
+
+### MaxExtents
+`Vector3`  
+The second vector defining the custom bounding box. This property exists only if `UserDefinedBoundingBoxExtents` is set to `True`.
+
+## BoundingSphere
+
+### DetectionType
+`String`  
+The value cannot be empty and needs to be one of the following string :
+- BoundingRenderEntity
+- Null
+- OBBTree
+- Defensive WeaponFire
+- Attackable WeaponFire
+
+### ResponseType
+`String`  
+The value cannot be empty and needs to be one of the following string :
+- Static Object
+- Ship
+- Null
+- Space Object
+- Asteroid
+- Bullet
+- Defensive WeaponFire
+- Attackable WeaponFire
+
+### User defined sphere size
+`Bool`  
+`True` make it possible to define a sphere as collision, using a position and a radius.
+
+### LocalPosition
+`Vector3`  
+The position x y z of the user defined sphere. This property exists only if `User defined sphere size` is set to `True`.
+
+### Radius
+`Float`  
+The radius of the user defined sphere. This property exists only if `User defined sphere size` is set to `True`. It doesn't really make sense to have a negative value, but it's still technically allowed (the resulting sphere might be weird).
+
+## Point
+
+### DetectionType
+`String`  
+The value cannot be empty and needs to be one of the following string :
+- BoundingRenderEntity
+- Null
+- OBBTree
+- Defensive WeaponFire
+- Attackable WeaponFire
+
+### ResponseType
+`String`  
+The value cannot be empty and needs to be one of the following string :
+- Static Object
+- Ship
+- Null
+- Space Object
+- Asteroid
+- Bullet
+- Defensive WeaponFire
+- Attackable WeaponFire
 
 # CUSTOMINFODEFINITION
+This section lists all the factories available for the `CUSTOMINFODEFINITION`, and their properties (name, type, value).
