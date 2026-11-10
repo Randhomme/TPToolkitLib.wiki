@@ -105,8 +105,7 @@ This section lists all the factories available for the `RENDERENTITYDEFINITION`,
 
 ### Mesh Scene Name
 `String`  
-
-
+The name of the mesh scene used. It cannot be empty. Use `'NONE'` to not use any mesh scene.
 
 # PHYSICSDEFINITION
 This section lists all the factories available for the `PHYSICSDEFINITION`, and their properties (name, type, value).
@@ -221,3 +220,42 @@ The value cannot be empty and needs to be one of the following string :
 
 # CUSTOMINFODEFINITION
 This section lists all the factories available for the `CUSTOMINFODEFINITION`, and their properties (name, type, value).
+
+## AsteroidCustomInfoFactory
+
+### Max Hit Points
+`Int`  
+The hit points of the asteroid before being destroyed. If the value is negative, the asteroid will be undestroyable
+
+### WorldObject To Create Upon Death 0-9
+`String`  
+A `WorldObject` type, or an empty string. It's case sensitive. The specified `WorldObject` needs `CUSTOMINFODEFINITION` to be `AsteroidCustomInfoFactory`, otherwise nothing will happen.
+
+### ExplosionEffect
+`String`  
+The name of the effect that plays when the asteroid is destroyed. The name is case sensitive. It cannot be empty, or the game will crash when destroying the asteroid.
+
+### Report Spotting
+`Bool`  
+`True` makes the spotter to report about nearby asteroinds. The report speech can't be changed, and will always be the default asteroid speech.
+
+## BlackHoleCustomInfoFactory
+
+### Magnitude
+`Float`  
+The higher the value is, the harder the black hole pulls the objects in. An object with a mass higher than the magnitude won't be pulled in.
+
+### Radius
+`Float`  
+The radius of the area from which objects are pulled to the center of the black hole. The "destruction" area's radius is `Radius / 4`.
+
+### VortexEffectName
+`String`  
+The name of the effect used by the black hole. It's case sensitive, and cannot be empty, or the game will crash.
+
+### AmbientSoundMaxDistance
+`Float`  
+The distance from which you hear the black hole sound.
+
+### AmbientSoundName
+The filename of the sound in `Sound/Dialogue` (yes it's a dialogue) used by the black hole. It is not case sensitive. Leave it empty for no sound.
