@@ -26,7 +26,7 @@ Each definition has a specific list of available `FactoryType`. You can find the
 Each `FactoryType` has properties defined by a name, a type and a value. You can find details about the types below, as well as the expected values.
 
 ## Bool
-`Bool` is a boolean, with a value equals to `True` or `False`.
+`Bool` is a boolean, with a value equal to `True` or `False`.
 
 ## Float
 `Float` is a number between `-340282346638528860000000000000000000000` and `340282346638528860000000000000000000000`
@@ -118,23 +118,23 @@ This section lists all the factories available for the `COLLISIONDEFINITION`, an
 ### DetectionType
 `String`  
 The value cannot be empty and needs to be one of the following string :
-- BoundingRenderEntity
-- Null
-- OBBTree
-- Defensive WeaponFire
-- Attackable WeaponFire
+- 'BoundingRenderEntity'
+- 'Null'
+- 'OBBTree'
+- 'Defensive WeaponFire'
+- 'Attackable WeaponFire'
 
 ### ResponseType
 `String`  
 The value cannot be empty and needs to be one of the following string :
-- Static Object
-- Ship
-- Null
-- Space Object
-- Asteroid
-- Bullet
-- Defensive WeaponFire
-- Attackable WeaponFire
+- 'Static Object'
+- 'Ship'
+- 'Null'
+- 'Space Object'
+- 'Asteroid'
+- 'Bullet'
+- 'Defensive WeaponFire'
+- 'Attackable WeaponFire'
 
 ### User defined sphere size
 `Bool`  
@@ -165,23 +165,23 @@ The second vector defining the custom bounding box. This property exists only if
 ### DetectionType
 `String`  
 The value cannot be empty and needs to be one of the following string :
-- BoundingRenderEntity
-- Null
-- OBBTree
-- Defensive WeaponFire
-- Attackable WeaponFire
+- 'BoundingRenderEntity'
+- 'Null'
+- 'OBBTree'
+- 'Defensive WeaponFire'
+- 'Attackable WeaponFire'
 
 ### ResponseType
 `String`  
 The value cannot be empty and needs to be one of the following string :
-- Static Object
-- Ship
-- Null
-- Space Object
-- Asteroid
-- Bullet
-- Defensive WeaponFire
-- Attackable WeaponFire
+- 'Static Object'
+- 'Ship'
+- 'Null'
+- 'Space Object'
+- 'Asteroid'
+- 'Bullet'
+- 'Defensive WeaponFire'
+- 'Attackable WeaponFire'
 
 ### User defined sphere size
 `Bool`  
@@ -200,23 +200,23 @@ The radius of the user defined sphere. This property exists only if `User define
 ### DetectionType
 `String`  
 The value cannot be empty and needs to be one of the following string :
-- BoundingRenderEntity
-- Null
-- OBBTree
-- Defensive WeaponFire
-- Attackable WeaponFire
+- 'BoundingRenderEntity'
+- 'Null'
+- 'OBBTree'
+- 'Defensive WeaponFire'
+- 'Attackable WeaponFire'
 
 ### ResponseType
 `String`  
 The value cannot be empty and needs to be one of the following string :
-- Static Object
-- Ship
-- Null
-- Space Object
-- Asteroid
-- Bullet
-- Defensive WeaponFire
-- Attackable WeaponFire
+- 'Static Object'
+- 'Ship'
+- 'Null'
+- 'Space Object'
+- 'Asteroid'
+- 'Bullet'
+- 'Defensive WeaponFire'
+- 'Attackable WeaponFire'
 
 # CUSTOMINFODEFINITION
 This section lists all the factories available for the `CUSTOMINFODEFINITION`, and their properties (name, type, value).
@@ -259,3 +259,83 @@ The distance from which you hear the black hole sound.
 
 ### AmbientSoundName
 The filename of the sound in `Sound/Dialogue` (yes it's a dialogue) used by the black hole. It is not case sensitive. Leave it empty for no sound.
+
+## BulletCustomInfoFactory
+
+### HitEffect
+`String`  
+The name of the effect that plays when the bullet hit its target. The effect name is case sensitive, and cannot be empty.
+
+### BulletEffect
+`String`  
+The name of the effect used on the bullet. The effect name is case sensitive, and cannot be empty.
+
+### Damage HitPoints
+`Int`  
+The hit points of the bullet. It's only really used when the bullet is actually attackable.
+
+### Decal Damage Size
+`String`  
+The size of the damage texture appearing after a bullet hit. The string must be one the following value :
+- 'Small'
+- 'Medium'
+- 'Large'
+
+### "Material" DamagePotential
+
+A `DamagePotential` indicates the damages a bullet can do, as well as fire and critical damage chance, on a specific material. The properties are the same for every material. `BulletCustomInfoFactory` has a `DamagePotential` for every single material : `Hull Wood`, `Hull ReInforced Wood`, `Hull Iron`, `Sail Cloth`, `Wall Stone` and `Dragon Scale`. The `DamagePotential` properties are below.
+
+### Chance of Critical Damage
+`Float`  
+A probability, between 0 and 1. The game still runs fine if the value goes above or below the limit, but it's only logical to no do that.
+
+### Chance of Fire
+`Float`  
+A probability, between 0 and 1. The game still runs fine if the value goes above or below the limit, but it's only logical to no do that.
+
+### Initial Fire Strength
+`Float`  
+The hitpoints removed by the fire after the 1st tick of damage. The damage is doubled every 6 seconds.  
+The damage can be negative, and the fire will heal the part on fire, restoring its hit points. It is not capped by the max hit points of the part on fire. However, it is capped by the `Int` limit of 2147483647. Heal over this amount and the part will be destroyed.
+
+### Damage Lower Bound
+`Float`  
+The lowest damage the bullet can do.  
+The damage can be negative. If negative, the bullet will heal the part hit, restoring its hit points. It is not capped by the max hit points of the part. However, it is capped by the `Int` limit of 2147483647. Heal over this amount and the part will be destroyed.
+
+### Damage Upper Bound
+`Float`  
+The highest damage the bullet can do.  
+The damage can be negative. If negative, the bullet will heal the part hit, restoring its hit points. It is not capped by the max hit points of the part. However, it is capped by the `Int` limit of 2147483647. Heal over this amount and the part will be destroyed.
+
+### Impact Sound Max Distance
+`Float`  
+Can technically be negative, but it wouldn't make sense, don't you think ?
+
+### Impact Sound Volume
+`Float`  
+Can technically be negative, but it wouldn't make sense, don't you think ?
+
+### Travel Sound Max Distance
+`Float`  
+Can technically be negative, but it wouldn't make sense, don't you think ?
+
+### Travel Sound Volume
+`Float`  
+Can technically be negative, but it wouldn't make sense, don't you think ?
+
+### RicochetSound: "Material"
+There is a ricochet sound for every single material : `Hull Wood`, `Hull ReInforced Wood`, `Hull Iron`, `Sail Cloth`, `Wall Stone` and `Dragon Scale`. The sound file is located in `Sound/SoundEffects` by default.  
+The sound name is not case sensitive, and can be an empty string.
+
+### ImpactSoundsHull "Material"
+There are up to 5 different sound playing on bullet impact for every single material : `Hull Wood`, `Hull ReInforced Wood`, `Hull Iron`, `Sail Cloth`, `Wall Stone` and `Dragon Scale`. A sound . The sound file is located in `Sound/SoundEffects` by default.  
+The sound name is not case sensitive, and can be an empty string.
+
+### Travel Sound
+`String`  
+The sound of the bullet when traveling. The sound name is not case sensitive, and can be an empty string.
+
+### Lifetime
+`Float`  
+The time before the bullet disappear. Negative values have the same effect as 0 (the bullet instantly disappear).
