@@ -117,24 +117,13 @@ This section lists all the factories available for the `COLLISIONDEFINITION`, an
 
 ### DetectionType
 `String`  
-The value cannot be empty and needs to be one of the following string :
-- 'BoundingRenderEntity'
-- 'Null'
-- 'OBBTree'
-- 'Defensive WeaponFire'
-- 'Attackable WeaponFire'
+The value cannot be empty and needs to be one of the following string :  
+`'BoundingRenderEntity'`, `'Null'`, `'OBBTree'`, `'Defensive WeaponFire'`, `'Attackable WeaponFire'`
 
 ### ResponseType
 `String`  
-The value cannot be empty and needs to be one of the following string :
-- 'Static Object'
-- 'Ship'
-- 'Null'
-- 'Space Object'
-- 'Asteroid'
-- 'Bullet'
-- 'Defensive WeaponFire'
-- 'Attackable WeaponFire'
+The value cannot be empty and needs to be one of the following string :  
+`'Static Object'`, `'Ship'`, `'Null'`, `'Space Object'`, `'Asteroid'`, `'Bullet'`, `'Defensive WeaponFire'`, `'Attackable WeaponFire'`
 
 ### User defined sphere size
 `Bool`  
@@ -164,24 +153,13 @@ The second vector defining the custom bounding box. This property exists only if
 
 ### DetectionType
 `String`  
-The value cannot be empty and needs to be one of the following string :
-- 'BoundingRenderEntity'
-- 'Null'
-- 'OBBTree'
-- 'Defensive WeaponFire'
-- 'Attackable WeaponFire'
+The value cannot be empty and needs to be one of the following string :  
+`'BoundingRenderEntity'`, `'Null'`, `'OBBTree'`, `'Defensive WeaponFire'`, `'Attackable WeaponFire'`
 
 ### ResponseType
 `String`  
-The value cannot be empty and needs to be one of the following string :
-- 'Static Object'
-- 'Ship'
-- 'Null'
-- 'Space Object'
-- 'Asteroid'
-- 'Bullet'
-- 'Defensive WeaponFire'
-- 'Attackable WeaponFire'
+The value cannot be empty and needs to be one of the following string :  
+`'Static Object'`, `'Ship'`, `'Null'`, `'Space Object'`, `'Asteroid'`, `'Bullet'`, `'Defensive WeaponFire'`, `'Attackable WeaponFire'`
 
 ### User defined sphere size
 `Bool`  
@@ -199,24 +177,13 @@ The radius of the user defined sphere. This property exists only if `User define
 
 ### DetectionType
 `String`  
-The value cannot be empty and needs to be one of the following string :
-- 'BoundingRenderEntity'
-- 'Null'
-- 'OBBTree'
-- 'Defensive WeaponFire'
-- 'Attackable WeaponFire'
+The value cannot be empty and needs to be one of the following string :  
+`'BoundingRenderEntity'`, `'Null'`, `'OBBTree'`, `'Defensive WeaponFire'`, `'Attackable WeaponFire'`
 
 ### ResponseType
 `String`  
-The value cannot be empty and needs to be one of the following string :
-- 'Static Object'
-- 'Ship'
-- 'Null'
-- 'Space Object'
-- 'Asteroid'
-- 'Bullet'
-- 'Defensive WeaponFire'
-- 'Attackable WeaponFire'
+The value cannot be empty and needs to be one of the following string :  
+`'Static Object'`, `'Ship'`, `'Null'`, `'Space Object'`, `'Asteroid'`, `'Bullet'`, `'Defensive WeaponFire'`, `'Attackable WeaponFire'`
 
 # CUSTOMINFODEFINITION
 This section lists all the factories available for the `CUSTOMINFODEFINITION`, and their properties (name, type, value).
@@ -225,7 +192,8 @@ This section lists all the factories available for the `CUSTOMINFODEFINITION`, a
 
 ### Max Hit Points
 `Int`  
-The hit points of the asteroid before being destroyed. If the value is negative, the asteroid will be undestroyable
+The hit points of the asteroid before being destroyed. Negative value works.  
+The asteroid is only destroyed when taking a positive amount of damage higher than its current hit points.
 
 ### WorldObject To Create Upon Death 0-9
 `String`  
@@ -243,7 +211,8 @@ The name of the effect that plays when the asteroid is destroyed. The name is ca
 
 ### Magnitude
 `Float`  
-The higher the value is, the harder the black hole pulls the objects in. An object with a mass higher than the magnitude won't be pulled in.
+The higher the value is, the harder the black hole pulls the objects in. An object with a mass higher than the magnitude won't be pulled in.  
+Negative values work : a ship will be repeled from the black hole if the magnitude is negative.
 
 ### Radius
 `Float`  
@@ -276,14 +245,13 @@ The hit points of the bullet. It's only really used when the bullet is actually 
 
 ### Decal Damage Size
 `String`  
-The size of the damage texture appearing after a bullet hit. The string must be one the following value :
-- 'Small'
-- 'Medium'
-- 'Large'
+The size of the damage texture appearing after a bullet hit. The string must be one the following value :  
+`'Small'`, `'Medium'`, `'Large'`
 
 ### "Material" DamagePotential
 
-A `DamagePotential` indicates the damages a bullet can do, as well as fire and critical damage chance, on a specific material. The properties are the same for every material. `BulletCustomInfoFactory` has a `DamagePotential` for every single material : `Hull Wood`, `Hull ReInforced Wood`, `Hull Iron`, `Sail Cloth`, `Wall Stone` and `Dragon Scale`. The `DamagePotential` properties are below.
+A `DamagePotential` indicates the damages a bullet can do, as well as fire and critical damage chance, on a specific material. The properties are the same for every material. `BulletCustomInfoFactory` has a `DamagePotential` for every single material : `Hull Wood`, `Hull ReInforced Wood`, `Hull Iron`, `Sail Cloth`, `Wall Stone` and `Dragon Scale`. The `DamagePotential` properties are below.  
+Asteroids use the `Wall Stone` material for damages (it's not specified directly, but it makes sense).
 
 ### Chance of Critical Damage
 `Float`  
@@ -326,10 +294,12 @@ Can technically be negative, but it wouldn't make sense, don't you think ?
 
 ### RicochetSound: "Material"
 There is a ricochet sound for every single material : `Hull Wood`, `Hull ReInforced Wood`, `Hull Iron`, `Sail Cloth`, `Wall Stone` and `Dragon Scale`. The sound file is located in `Sound/SoundEffects` by default.  
+Asteroids use the `Wall Stone` material for the ricochet sound (it's not specified directly, but it makes sense).  
 The sound name is not case sensitive, and can be an empty string.
 
 ### ImpactSoundsHull "Material"
 There are up to 5 different sound playing on bullet impact for every single material : `Hull Wood`, `Hull ReInforced Wood`, `Hull Iron`, `Sail Cloth`, `Wall Stone` and `Dragon Scale`. A sound . The sound file is located in `Sound/SoundEffects` by default.  
+Asteroids use the `Wall Stone` material for the impact sound (it's not specified directly, but it makes sense).  
 The sound name is not case sensitive, and can be an empty string.
 
 ### Travel Sound
@@ -339,3 +309,39 @@ The sound of the bullet when traveling. The sound name is not case sensitive, an
 ### Lifetime
 `Float`  
 The time before the bullet disappear. Negative values have the same effect as 0 (the bullet instantly disappear).
+
+## CrewCustomInfoFactory
+
+### Crew Race
+`String`  
+The value needs to be one of the following :  
+`'Navy'`, `'Pirate'`, `'Procyon'`
+
+Anything else will probably make your crew member invisible.
+
+### Point Value
+`Int`  
+The victory point price of the crew member.
+
+### Crew Name String ID
+`String`  
+The name of the crew member. It needs to be a defined string in the headers and has a translated text in the strings `.txt` you are using.  
+The value is case sensitive, and cannot be empty.
+
+### "SkillName" Skill Active
+`Bool`  
+`True` makes the skill usable in the game. Any other value disables the skill.
+
+### "SkillName" Skill Ability Value
+`Int`  
+The value of the skill. The limit is **not** 10. For exemple, you can make a ship absurdly fast by having the `Engineering Skill Ability Value` set to 100.
+
+### Talking Head Texture
+`String`  
+The texture used by the crew member. It needs to be defined in the hud file (`hud.hdt` by default).  
+The value is case sensitive, and cannot be empty.
+
+### Species
+`String`  
+`Species` changes the dialogue used by the crew member. The value can be one of the following :  
+`Arcturian`, `Aquanog`, `Zirrelian`, `BEN`, `Canid`, `BUB`, `Geeorie`, `Densadron`, `Felinid`, `Human_Male`, `Human_Female`, `Cragorian`, `Macriki`, `Mantavor`, `Optoc`, `Procyon`, `Tuskrus`, `WAR_BOT`,
