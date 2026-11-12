@@ -216,7 +216,8 @@ Negative values work : a ship will be repeled from the black hole if the magnitu
 
 ### Radius
 `Float`  
-The radius of the area from which objects are pulled to the center of the black hole. The "destruction" area's radius is `Radius / 4`.
+The radius of the area from which objects are pulled to the center of the black hole. The "destruction" area's radius is `Radius / 4`.  
+Negative radius doesn't really work, the black hole is still physicially and visually there, but doesn't do anything (and the visual effect is a glitch a little bit)
 
 ### VortexEffectName
 `String`  
@@ -250,8 +251,9 @@ The size of the damage texture appearing after a bullet hit. The string must be 
 
 ### "Material" DamagePotential
 
-A `DamagePotential` indicates the damages a bullet can do, as well as fire and critical damage chance, on a specific material. The properties are the same for every material. `BulletCustomInfoFactory` has a `DamagePotential` for every single material : `Hull Wood`, `Hull ReInforced Wood`, `Hull Iron`, `Sail Cloth`, `Wall Stone` and `Dragon Scale`. The `DamagePotential` properties are below.  
-Asteroids use the `Wall Stone` material for damages (it's not specified directly, but it makes sense).
+A `DamagePotential` indicates the damages a bullet can do, as well as fire and critical damage chance, on a specific material. The properties are the same for every material. `BulletCustomInfoFactory` has a `DamagePotential` for every single material : `Hull Wood`, `Hull ReInforced Wood`, `Hull Iron`, `Sail Cloth`, `Wall Stone` and `Dragon Scale`. Asteroids use the `Wall Stone` material for damages (it's not specified directly, but it makes sense).   
+The `DamagePotential` properties are below.  
+
 
 ### Chance of Critical Damage
 `Float`  
@@ -344,4 +346,76 @@ The value is case sensitive, and cannot be empty.
 ### Species
 `String`  
 `Species` changes the dialogue used by the crew member. The value can be one of the following :  
-`Arcturian`, `Aquanog`, `Zirrelian`, `BEN`, `Canid`, `BUB`, `Geeorie`, `Densadron`, `Felinid`, `Human_Male`, `Human_Female`, `Cragorian`, `Macriki`, `Mantavor`, `Optoc`, `Procyon`, `Tuskrus`, `WAR_BOT`,
+`Arcturian`, `Aquanog`, `Zirrelian`, `BEN`, `Canid`, `BUB`, `Geeorie`, `Densadron`, `Felinid`, `Human_Male`, `Human_Female`, `Cragorian`, `Macriki`, `Mantavor`, `Optoc`, `Procyon`, `Tuskrus`, `WAR_BOT`  
+The value is case sensitive, and if it's not a valid specie, you won't be able to slot the crew member anywhere.
+
+## DragonCustomInfoFactory
+
+### Selected Indicator Percentage Of Radius
+`Float`  
+What it does is a mystery for now.
+
+### Distance to Start Sphere Picking
+`Float`  
+What it does is a mystery for now.
+
+### ShortestTimeBetweenSounds
+`Float`  
+The shortest time, in second, between sounds. Negative value acts like 0.
+
+### LongestTimeBetweenSounds
+`Float`  
+The shortest time, in second, between sounds. Negative value acts like 0.
+
+### Sound_0-9
+`String`  
+There are 9 sounds that can be played. Each value is the filename of a sound located in the SoundEffects folder (`Sound/SoundEffects` by default). The sound selection is random.  
+Each value is not case sensitive. Leave a value empty for no sound.
+
+### Report spotting
+`Bool`  
+Doesn't work. The dragon dialogue will always play no matter what.
+
+### Report type
+`String`  
+Doesn't work. The dragon dialogue will always play no matter what.
+
+### Sound Distance
+`Float`  
+The distance from which you can hear the sound.
+
+## EnergyNetCustomInfoFactory
+It has all the properties of `BulletCustomInfoFactory`, and 2 additional properties.
+
+### Duration
+`Float`  
+The duration of the energy net effect, in second. Negative values act the same as 0.
+
+### PercentageOfEnergyDissipated
+`Float`  
+A value between 0 and 1. The formula is probably `Energy = Energy - Energy * PercentageOfEnergyDissipated`. A value higher than 1 makes the ship go backward, then forward again after a second hit. A negative value makes the ship go faster.
+
+## EtheriumCurrentCustomInfoFactory
+
+### Magnitude
+`Float`  
+The strength of the current.
+
+### Radius
+`Float`  
+The length of the current.
+
+## GrapplingHarpoonCustomInfoFactory
+It has all the properties of `BulletCustomInfoFactory`. Nothing more, nothing less.
+
+## GravChargeCustomInfoFactory
+It has all the properties of `BulletCustomInfoFactory`, and 3 additional properties.
+
+### Magnitude
+`Float`  
+The higher the value is, the harder the garvital charge pulls the objects in. An object with a mass higher than the magnitude won't be pulled in.  
+Negative values work : a ship will be repeled from the gravital charge if the magnitude is negative.
+
+## Radius
+`Float`  
+The radius of the effect area. Negative value doesn't do anything, it acts like 0.
