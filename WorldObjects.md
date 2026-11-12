@@ -416,6 +416,6 @@ It has all the properties of `BulletCustomInfoFactory`, and 3 additional propert
 The higher the value is, the harder the garvital charge pulls the objects in. An object with a mass higher than the magnitude won't be pulled in.  
 Negative values work : a ship will be repeled from the gravital charge if the magnitude is negative.
 
-## Radius
+### Radius
 `Float`  
 The radius of the effect area. Negative value doesn't do anything, it acts like 0.
