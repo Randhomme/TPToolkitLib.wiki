@@ -419,3 +419,179 @@ Negative values work : a ship will be repeled from the gravital charge if the ma
 ### Radius
 `Float`  
 The radius of the effect area. Negative value doesn't do anything, it acts like 0.
+
+## GunCustomInfoFactory
+
+### BulletTypeName_Primary
+`String`  
+It's a world object type, used as the primary bullet type. The value is case sensitive. This is the main bullet, and is used on the arms selection screen. Anything other than a valid bullet world object will crash the game on the arms selection screen.  
+However, you can still set `BulletTypeName_Primary` to `'NoBulletType'` (or `''`) and set the `CurrentBulletTypeBeingUsed` to 1 in the `CustomInfoEntity` state of the gun, inside a map file, in order to use the secondary bullet type instead. This will only work for maps without an arms selection screen (historical or campaign).
+
+### BulletTypeName_Secondary
+`String`  
+It's a world object type, used as the secondary bullet type. The value is case sensitive. There is currently no way to use this bullet type, except changing the `CurrentBulletTypeBeingUsed` to 1 in the `CustomInfoEntity` state of the gun, inside a map file.  
+The default value is `'NoBulletType'`, but it can very well be `''`.
+
+### SoundName
+`String`  
+The file name of the sound effect played when firing (in `Sound/SoundEffects` by default).  
+The value is not case sensitive, and can be empty for no sound.
+
+### MuzzleFlashEffect
+`String`  
+The effect name played when firing.  
+The value is case sensitive and cannot be empty.
+
+### MuzzleSpeed
+`Float`  
+The speed of the bullet fired.  
+Negative values act the same as 0, the bullet doesn't move.
+
+### DuringBurstReloadTime
+`Float`  
+The reload time between each burst, in second.  
+Negative values act the same as 0.
+
+### BulletsPerBurst
+`Int`  
+The number of shot fired per burst.  
+If the value is equal to or lower than 0, the gun simply never fires.
+
+### TimeBetweenBursts
+`Float`  
+The time in second between burts, often called the reloading time.  
+`0` makes the reload instant. Negative values also make the reloading instant, except the gun is not reloading at all. The yellow bar next to the gun icon will stay empty, but it still fires.
+
+### CalculateAccuracyDeviationDuringBurst
+`Float`  
+`True` makes the game calculate the accuracy deviation for each shot fired, even during burst.  
+It's not very used by vanilla guns (only gattling gun), but it can make a nice random effect for multi shot guns like lancers (instead of having a bad accuracy deviation for the whole burst).
+
+### WeaponBar Icon Texture
+`String`  
+The texture used on the bullet icon. It's an entry of the hud file (`hud.hdt`) by default.  
+The value is case sensitive and cannot be empty.
+
+### VerticalRotationSpeed
+`Float`  
+The speed the gun rotates, vertically.  
+If the speed is negative, the gun will rotate in reverse.
+
+### HorizontalRotationSpeed
+`Float`  
+The speed the gun rotates, horizontally.  
+If the speed is negative, the gun will rotate in reverse.
+
+### VerticalMinAngle
+`Float`  
+The min angle the gun can reach, in radian. The min angle sets how far "down" the gun can go.  
+It is not recommended to go below `-PI / 4` (or `-1.570795`) since the gun will be limited by the horizontal angle, defined by the render entity.  
+This value should be lower than `VerticalMaxAngle`.
+
+### VerticalMaxAngle
+`Float`  
+The max angle the gun can reach, in radian. The max angle sets how far "up" the gun can go.  
+It is not recommended to go above `PI / 4` (or `1.570795`) since the gun will be limited by the horizontal angle, defined by the render entity.  
+This value should be higher than `VerticalMinAngle`.
+
+### LobAngle
+`Float`  
+The angle of the gun when `Is Lobbing Gun` is set to `True`. If the value is negative, the gun will face down when firing.
+
+### MaximumRange_Range
+`Float`  
+Think about 3 circles inside of each other : `EffectiveRange_Range` inside `LongRange_Range` inside `MaximumRange_Range`.  
+`MaximumRange_Range` should be the biggest circle. Its value sets the distance from which the gun can start firing. The other ranges don't affect the maximum range.  
+Negative values work the same as 0.
+
+### LongRange_Range
+`Float`  
+Think about 3 circles inside of each other : `EffectiveRange_Range` inside `LongRange_Range` inside `MaximumRange_Range`.  
+`LongRange_Range` should be the middle circle.  
+If the value is bigger than `MaximumRange_Range`, the result will the same as if the value is equal to `MaximumRange_Range`.  
+Negative values work the same as 0.
+
+### EffectiveRange_Range
+`Float`  
+Think about 3 circles inside of each other : `EffectiveRange_Range` inside `LongRange_Range` inside `MaximumRange_Range`.  
+`EffectiveRange_Range` should be the smallest circle.  
+The value is not capped by `LongRange_Range`, but only by `MaximumRange_Range`.  
+Negative values work the same as 0.
+
+### BulletAffectedByGravity
+`Bool`  
+`True` makes the bullet fall.
+
+### MaximumRange_AccuracyDeviation
+`Float`  
+The accuracy deviation when the gun is in the `MaximumRange_Range`.  
+The higher the value is, the more deviation the gun will have. 0 makes it 100% accurate.  
+Negative values seem to work the same as positive value (go further into the negative to lower accuracy).
+
+### LongRange_AccuracyDeviation
+`Float`  
+The accuracy deviation when the gun is in the `LongRange_Range`.  
+The higher the value is, the more deviation the gun will have. 0 makes it 100% accurate.  
+Negative values seem to work the same as positive value (go further into the negative to lower accuracy).
+
+### EffectiveRange_AccuracyDeviation
+`Float`  
+The accuracy deviation when the gun is in the `EffectiveRange_Range`.  
+The higher the value is, the more deviation the gun will have. 0 makes it 100% accurate.  
+Negative values seem to work the same as positive value (go further into the negative to lower accuracy).
+
+### MaximumRange_RicochetFactor
+`Float`  
+The ricochet factor when the gun is in the `MaximumRange_Range`.  
+The lower the value is, the lower the chance of a ricochet is. The ricochet chance is still material dependent (it will never occur on sail material for exemple).  
+For reference, the gattling gun has a ricochet factor of `0.000000` (doesn't bounce off from wood very often, iron is a different story however).
+
+### LongRange_RicochetFactor
+`Float`  
+The ricochet factor when the gun is in the `LongRange_Range`.  
+The lower the value is, the lower the chance of a ricochet is. The ricochet chance is still material dependent (it will never occur on sail material for exemple).  
+For reference, the gattling gun has a ricochet factor of `0.000000` (doesn't bounce off from wood very often, iron is a different story however).
+
+### EffectiveRange_RicochetFactor
+`Float`  
+The ricochet factor when the gun is in the `EffectiveRange_Range`.  
+The lower the value is, the lower the chance of a ricochet is. The ricochet chance is still material dependent (it will never occur on sail material for exemple).  
+For reference, the gattling gun has a ricochet factor of `0.000000` (doesn't bounce off from wood very often, iron is a different story however).
+
+### Victory Point Cost
+`Int`  
+The cost of the gun, in victory point. Negative value is allowed, it will give back victory points. But the AI might not pick the gun anymore (it doesn't like negative cost).
+
+### Gun Name String ID
+`String`  
+The name of the gun. It needs to be a defined string in the headers and has a translated text in the strings `.txt` you are using.  
+The value is case sensitive and cannot be empty.
+
+### Mount Type String
+`String`  
+The type of mount. Depending on the value, you might be able to replace the gun by an other one of the same type. The value must be one of the following string :  
+`'Light  Mount'`, `'Medium Mount'`, `'Heavy  Mount'`, `'Non-Selectable Special Mount'`, `'Non-Selectable Light   Mount'`, `'Non-Selectable Heavy   Mount'`, `'Non-Selectable Dual Light  Mount'`, `'Non-Selectable Dual Medium Mount'`, `'Non-Selectable Dual Heavy  Mount'`, `'Non-Selectable Dual Mega   Mount'`.  
+The value is case sensitive.
+
+### Exclusion Race
+`String`  
+A race that doesn't have access to the gun. The value must be one of the following string :  
+`'None'` (`''` also works), `'Navy'`, `'Civilian'`, `'Pirate'`, `'Procyon'`.
+
+### Can Be Fired While Cloaked
+`Bool`  
+`True` makes the gun able to fire even when cloaked.
+
+### Firing Crew Alert
+`String`  
+The dialogue used when firing the gun. The value must be one of the following string :  
+`'SPOTTER_SOLARSTORM'`, `'SPOTTER_METEORSHOWER'`, `'SPOTTER_NEBULA'`, `'SPOTTER_WHALES'`, `'SPOTTER_DRAGONS'`, `'GUNNER_FIRE_TORPEDO'`, `'GUNNER_FIRE_MORTAR'`, `'GUNNER_FIRE'`, `'INVALID'` (`''` works too).  
+The value is case sensitive.
+
+### SoundMaxDistance
+`Float`  
+The distance from which we hear the gun firing.
+
+### SoundVolume
+`Float`  
+The gun fire sound volume.
