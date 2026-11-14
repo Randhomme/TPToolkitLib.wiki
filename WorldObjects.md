@@ -26,7 +26,7 @@ Each definition has a specific list of available `FactoryType`. You can find the
 Each `FactoryType` has properties defined by a name, a type and a value. You can find details about the types below, as well as the expected values.
 
 ## Bool
-`Bool` is a boolean, with a value equal to `True` or `False`.
+`Bool` is a boolean, with a value equal to `True` or `False`. And apparently, any value other than `True` counts as `False`.
 
 ## Float
 `Float` is a number between `-340282346638528860000000000000000000000` and `340282346638528860000000000000000000000`
@@ -250,18 +250,16 @@ The size of the damage texture appearing after a bullet hit. The string must be 
 `'Small'`, `'Medium'`, `'Large'`
 
 ### "Material" DamagePotential
-
-A `DamagePotential` indicates the damages a bullet can do, as well as fire and critical damage chance, on a specific material. The properties are the same for every material. `BulletCustomInfoFactory` has a `DamagePotential` for every single material : `Hull Wood`, `Hull ReInforced Wood`, `Hull Iron`, `Sail Cloth`, `Wall Stone` and `Dragon Scale`. Asteroids use the `Wall Stone` material for damages (it's not specified directly, but it makes sense).   
-The `DamagePotential` properties are below.  
-
+A `DamagePotential` indicates the damages a bullet can do, as well as fire and critical damage chance. A `DamagePotential` has properties for every single material : `Hull Wood`, `Hull ReInforced Wood`, `Hull Iron`, `Sail Cloth`, `Wall Stone` and `Dragon Scale`. Asteroids use the `Wall Stone` material for damages (it's not specified directly, but it makes sense).   
+The `DamagePotential` properties are below.
 
 ### Chance of Critical Damage
 `Float`  
-A probability, between 0 and 1. The game still runs fine if the value goes above or below the limit, but it's only logical to no do that.
+A probability, between 0 and 1. The game runs fine if the value goes above or below the limit, but it's only logical to no do that.
 
 ### Chance of Fire
 `Float`  
-A probability, between 0 and 1. The game still runs fine if the value goes above or below the limit, but it's only logical to no do that.
+A probability, between 0 and 1. The game runs fine if the value goes above or below the limit, but it's only logical to no do that.
 
 ### Initial Fire Strength
 `Float`  
@@ -353,11 +351,13 @@ The value is case sensitive, and if it's not a valid specie, you won't be able t
 
 ### Selected Indicator Percentage Of Radius
 `Float`  
-What it does is a mystery for now.
+At a certain distance, the game draws a picking sphere around the object, to make it easier to target with the mouse. This value defines the percentage of the sphere radius used to actually target the object.  
+Negative values work the same as positive values. `0` is the same as targeting the meshes hitbox.
 
 ### Distance to Start Sphere Picking
 `Float`  
-What it does is a mystery for now.
+The distance from which the picking sphere is active. When the distance from the object is closer than this value, the sails of the object becomes semi transparent if needed.  
+Negative values work, but you can't techically be closer to the object than `0`.
 
 ### ShortestTimeBetweenSounds
 `Float`  
@@ -595,3 +595,207 @@ The distance from which we hear the gun firing.
 ### SoundVolume
 `Float`  
 The gun fire sound volume.
+
+## IslandCustomInfoFactory
+
+### Occlusion Polygon Point # 00-09
+`Vector3`  
+Define points for a polygon. It's an occlusion polygon, meaning you can't see through the area (like a nebula).  
+The idea is very good, and it works. There is just one problem : the points are not placed relatively to the island. They are instead placed using absolute coordinates on the world map. This means the polygon won't be accurate unless your island is placed exactly at the center of the world map (that's probably why no island in the vanilla game uses this feature).
+
+### Occlusion Polygon Point Count
+`Int`  
+The number of point in the list used for the polygon (from 0 to 9).
+
+### Race
+`String`  
+The race of the island. Must be one of the following string :  
+`'None'` (`''` also works), `'Navy'`, `'Civilian'`, `'Pirate'`, `'Procyon'`.  
+If the value is `'None'` or any string that is not in the list, the race will be `'Civilian'`.
+
+### HasAmbientSound
+`Bool`  
+`True` if the island plays a sound. The sound is automatically looped.
+
+### AmbientSoundMaxDistance
+`Float`  
+The distance from which we hear the ambient sound. It only works when `HasAmbientSound` is `True`.
+
+### AmbientSoundName
+`String`  
+The file name of the ambien sound, located in the dialogue folder (`Sound/Dialogue` by default). It only works when `HasAmbientSound` is `True`.  
+The value is not case sensitive, and can be empty for no sound.
+
+### Core Damage Section Max HitPoints
+`Int`  
+The max hit points of the island. How the value is used is still a mystery.
+
+### AnnounceSighting
+`Bool`  
+Only works when `Race` is set to `Civilian`. This will trigger the "town sighted" dialogue.
+
+## MineCustomInfoFactory
+It has all the properties of `BulletCustomInfoFactory`. Nothing more, nothing less.
+
+## NebulaCustomInfoFactory
+
+### Minimum Lightning Spawn Distance From Ships
+`Float`  
+This value doesn't seem to work.
+
+### Minimum Lightning Bolt Length
+`Float`  
+The minimum length of the lightning bolt.
+
+### Maximum Lightning Spawn Point Z Amplitude
+`Float`  
+The maximum Z amplitude allowed between the 2 points of the lightning bolt.
+
+### Meteor Hit Chance Modifier
+`Float`  
+The higher the chance is, the more you'll get hit by meteors if the nebula is set up as a meteor storm.
+
+### Lightning / Wind / Meteor Damage Potential
+A `DamagePotential` indicates the damages lightning / wind / meteor can do, as well as fire and critical damage chance. A `DamagePotential` has properties for every single material : `Hull Wood`, `Hull ReInforced Wood`, `Hull Iron`, `Sail Cloth`, `Wall Stone` and `Dragon Scale`. Asteroids use the `Wall Stone` material for damages (it's not specified directly, but it makes sense).   
+The `DamagePotential` properties are below.
+
+### Chance of Critical Damage
+`Float`  
+A probability, between 0 and 1. The game runs fine if the value goes above or below the limit, but it's only logical to no do that.
+
+### Chance of Fire
+`Float`  
+A probability, between 0 and 1. The game runs fine if the value goes above or below the limit, but it's only logical to no do that.
+
+### Initial Fire Strength
+`Float`  
+The hitpoints removed by the fire after the 1st tick of damage. The damage is doubled every 6 seconds.  
+The damage can be negative, and the fire will heal the part on fire, restoring its hit points. It is not capped by the max hit points of the part on fire. However, it is capped by the `Int` limit of 2147483647. Heal over this amount and the part will be destroyed.
+
+### Damage Lower Bound
+`Float`  
+The lowest damage the lightning / wind / meteor can do.  
+The damage can be negative. If negative, the lightning / wind / meteor will heal the part hit, restoring its hit points. It is not capped by the max hit points of the part. However, it is capped by the `Int` limit of 2147483647. Heal over this amount and the part will be destroyed.
+
+### Damage Upper Bound
+`Float`  
+The highest damage the lightning / wind / meteor can do.  
+The damage can be negative. If negative, the lightning / wind / meteor will heal the part hit, restoring its hit points. It is not capped by the max hit points of the part. However, it is capped by the `Int` limit of 2147483647. Heal over this amount and the part will be destroyed.
+
+### NebulaSoundName
+`String`  
+The sound use when a nebula is set up as a nebula in the map file.  
+The value is not case sensitive, and can be empty for no sound.
+
+### SolarStormSoundName
+`String`  
+The sound use when a nebula is set up as a solar storm in the map file.  
+The value is not case sensitive, and can be empty for no sound.
+
+### MeteorShowerSoundName
+`String`  
+The sound use when a nebula is set up as a meteor shower in the map file. The sound only plays when you are inside the meteor shower. When you are outside of the meteor storm, the sound `MeteorStorm_Outside` will play (it's hardcoded in the exe).  
+The value is not case sensitive, and can be empty for no sound inside the meteor storm.
+
+## NovaMortarCustomInfoFactory
+It has all the properties of `BulletCustomInfoFactory`. Nothing more, nothing less.
+
+## ShipCustomInfoFactory
+
+### ShipBar Icon Texture
+`String`  
+The texture used on the GUI (both bottom bar and weapon bar). It's an entry of the hud file (`hud.hdt`) by default.  
+The value is case sensitive and cannot be empty.
+
+### Selected Indicator Percentage Of Radius
+`Float`  
+At a certain distance, the game draws a picking sphere around the object, to make it easier to target with the mouse. This value defines the percentage of the sphere radius used to actually target the object.  
+Negative values work the same as positive values. `0` is the same as targeting the meshes hitbox.
+
+### Distance to Start Sphere Picking
+`Float`  
+The distance from which the picking sphere is active. When the distance from the object is closer than this value, the sails of the object becomes semi transparent if needed.  
+Negative values work, but you can't techically be closer to the object than `0`.
+
+### Displayable Shipname String ID
+`String`  
+The displayed name of the ship. It needs to be a defined string in the headers and has a translated text in the strings `.txt` you are using.  
+The value is case sensitive, and cannot be empty.
+
+### Ship Race String
+`String`  
+The race of the ship. It must be one of the following : `Civilian`, `Navy`, `Pirate`, `Procyon`.  
+Anything else will make the ship unselectable in open fleet maps.
+
+### Is Tender
+`Bool`  
+`True` makes the dock points active on the ship.
+
+### Number of lifeboats
+`Int`  
+The number of lifeboats created when the ship is destroyed. Only works in campaign maps.
+
+### Is Lifeboat
+`Bool`  
+`True` makes the ship acts as a lifeboat. The ship can be picked up by other ships, is friendly to everyone and can't be targeted as an enemy. The ship also can't be in a team in an open fleet map. If you try, the ship will spawn at the center of the map and won't be playable.
+
+### Is Cloakable
+`Bool`  
+`True` unlocks the cloack button.
+
+### Ship Size
+`Int`  
+What this value does is still a mystery.
+
+### Core Damage Section Max HitPoints
+`Int`  
+The hit points of the ship, when hitting a part with 0 hp left. The ship gets destroyed when it reaches 0 hit points with positive damages.  
+Negative value makes the ship impossible to destroy (unless you do negative damage to bring it back above 0, then do positive damages again).
+
+### Explosion Effect Name
+`String`  
+The name of the effect that plays immediatly after the ship is destroyed.  
+The value is case sensitive and cannot be empty.
+
+### EngineType
+`String`  
+A value between `Solar Sail` or `Dark Matter`. In reality, any value different than `Dark Matter` will trigger the energy loss in a nebula.  
+The value is case sensitive (it needs to be exactly equal to `Dark Matter` to work).
+
+### EngineSoundName Emergency
+`String`  
+The file name of the sound effect used when going at emergency speed (located in `Sound/SoundEffects` by default).  
+The value is not case sensitive and can be empty for no sound.
+
+### EngineSoundName Full
+`String`  
+The file name of the sound effect used when going at full speed (located in `Sound/SoundEffects` by default).  
+The value is not case sensitive and can be empty for no sound.
+
+### EngineSoundName Half
+`String`  
+The file name of the sound effect used when going at slow speed (located in `Sound/SoundEffects` by default).  
+The value is not case sensitive and can be empty for no sound.
+
+### Victory Point Cost
+`Int`  
+The cost of the ship. Negative cost gives victory point. The AI doesn't seem to pick ships with a negative cost, they could even spawn with 0 ships if they don't have any other choice.
+
+### Available in Multiplayer?
+`Bool`  
+`True` makes the ship available in the ship selection screen.
+
+### Available Unique Ship Name ID 00-11
+`String`  
+There is a total of 11 available names for each ship. Each value needs to be a defined string in the headers and has a translated text in the strings `.txt` you are using.  
+Each value is case sensitive and cannot be empty.
+
+### Max number of "SkillName"
+`Int`  
+Each skill can have 0 to X amount of crew member.  
+However, the ship needs at least 1 Captain, 1 First Mate, and 1 Gunner per gun (point defense guns don't count) in order to not crash the game.
+
+### Repair Effect Name
+`String`  
+The name of the effect that plays when repairing the ship at an island.  
+The value is case sensitive and cannot be empty.
