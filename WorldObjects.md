@@ -110,6 +110,183 @@ The name of the mesh scene used. It cannot be empty. Use `'NONE'` to not use any
 # PHYSICSDEFINITION
 This section lists all the factories available for the `PHYSICSDEFINITION`, and their properties (name, type, value).
 
+## DragonPhysics
+
+### CenterOfMass
+`Vector3`  
+The center of mass of the object. It's best to leave it to `( 0.000000, 0.000000, 0.000000 )`, otherwise the object will drift following the vector direction.
+
+### Mass
+`Float`  
+The mass of the object. The heavier the object is, the more time it takes to accelerate and slow down.  
+`0` makes the game crash, negative values make the object go super fast but in reverse, ultimately going out of bound. It's better to have a positive mass.
+
+### MaxThrust
+`Float`  
+The acceleration of the object.  
+Negative values work. It makes the object's speed increase a lot, but in reverse. Set `MaxSpeed` to a negative value to have an object go backward at normal speed.
+
+### MaxSpeed
+`Float`  
+The maximum speed of the object.  
+Negative values work. It makes the object's speed increase a lot. Set `MaxThrust` to a negative value to have an object go backward at normal speed.
+
+### RotationalFriction
+`Float`  
+Reduce the value to increase the object's turning ability, at the cost of not being able to go straight line anymore (the object will zig zag the lower the value is). `0` and negative values will make the object spin forever.  
+On vanilla objects, the value is always 20. The turning ability is modified using `MaxAngularAcceleration` instead of `RotationalFriction`.
+
+### MaxAngularAcceleration
+`Float`  
+Increase the value to improve the turning ability of an object.  
+`0` prevents the object from turning, negative values make the object turn the opposite direction.
+
+## MinePhysics
+
+### CenterOfMass
+`Vector3`  
+The center of mass of the object. It's best to leave it to `( 0.000000, 0.000000, 0.000000 )`, otherwise the object will drift following the vector direction. The mine will visually stay still, but it will actually be gone (until it leaves the map for good).
+
+### Mass
+`Float`  
+The mass of the object. It doesn't have any effect on the mine acceleration and damage.
+
+### Maximum speed
+`Float`  
+The maximum speed the mine can reach when chasing a ship.
+
+## ProjectilePhysics
+
+### CenterOfMass
+`Vector3`  
+The center of mass of the object. It's best to leave it to `( 0.000000, 0.000000, 0.000000 )`, otherwise the object will drift following the vector direction.
+
+### Mass
+`Float`  
+The mass doesn't seem to change anything to the bullet.
+
+## ShipDemo
+
+### CenterOfMass
+`Vector3`  
+The center of mass of the object. It's best to leave it to `( 0.000000, 0.000000, 0.000000 )`, otherwise the object will drift following the vector direction.
+
+### Mass
+`Float`  
+The mass of the object. The heavier the object is, the more time it takes to accelerate and slow down, and the more damage it will do on collisions.  
+`0` makes the game crash, negative values make the object go super fast but in reverse, ultimately going out of bound. It's better to have a positive mass.
+
+### MaxThrust
+`Float`  
+The acceleration of the object.  
+Negative values work. It makes the object's speed increase a lot, but in reverse. Set `MaxSpeed` to a negative value to have an object go backward at normal speed.
+
+### MaxSpeed
+`Float`  
+The maximum speed of the object.  
+Negative values work. It makes the object's speed increase a lot. Set `MaxThrust` to a negative value to have an object go backward at normal speed.
+
+### RotationalFriction
+`Float`  
+Reduce the value to increase the object's turning ability, at the cost of not being able to go straight line anymore (the object will zig zag the lower the value is). `0` and negative values will make the object spin forever.  
+On vanilla objects, the value is always 20. The turning ability is modified using `MaxAngularAcceleration` instead of `RotationalFriction`.
+
+### MaxAngularAcceleration
+`Float`  
+Increase the value to improve the turning ability of an object.  
+`0` prevents the object from turning, negative values make the object turn the opposite direction.
+
+## SpaceObjectPhysics
+
+### CenterOfMass
+`Vector3`  
+The center of mass of the object. It's best to leave it to `( 0.000000, 0.000000, 0.000000 )`, otherwise the object will drift following the vector direction.
+
+### Mass
+`Float`  
+The heavier the object is, the more time it takes to accelerate, and the more damage it will do on collisions.
+
+### Acceleration
+`Float`  
+This doesn't seem to do anything.
+
+## TorpedoPhysics
+
+### CenterOfMass
+`Vector3`  
+The center of mass of the object. It's best to leave it to `( 0.000000, 0.000000, 0.000000 )`, otherwise the object will drift following the vector direction.
+
+### Mass
+`Float`  
+The mass of the object. The heavier the object is, the more time it takes to accelerate and slow down.  
+`0` makes the torpedo disappear instantly, negative values make it go backward at high speed.
+
+### MaxThrust
+`Float`  
+The acceleration of the object.  
+Negative values work. It makes the object's speed increase a lot, but in reverse. Set `MaxSpeed` to a negative value to have an object go backward at normal speed (the torpedo won't be able to follow the target).
+
+### MaxSpeed
+`Float`  
+The maximum speed of the object.  
+Negative values work. It makes the object's speed increase a lot. Set `MaxThrust` to a negative value to have an object go backward at normal speed (the torpedo won't be able to follow the target).
+
+### RotationalFriction
+`Float`  
+Reduce the value to increase the object's turning ability, at the cost of not being able to go straight line anymore (the object will zig zag the lower the value is). `0` and negative values will make the object spin forever.  
+On vanilla objects, the value is always 20. The turning ability is modified using `MaxAngularAcceleration` instead of `RotationalFriction`.
+
+### MaxAngularAcceleration
+`Float`  
+Increase the value to improve the turning ability of an object.  
+`0` prevents the object from turning, negative values make the object turn the opposite direction (making the torpedo lose sight of the target pretty quickly).
+
+## WhalePhysics
+
+### CenterOfMass
+`Vector3`  
+The center of mass of the object. It's best to leave it to `( 0.000000, 0.000000, 0.000000 )`, otherwise the object will drift following the vector direction.
+
+### Mass
+`Float`  
+The mass of the object.  
+`0` makes the game crash, negative values make the object go super fast but in reverse, ultimately going out of bound. It's better to have a positive mass.
+
+### MaxThrust
+`Float`  
+The acceleration of the object.  
+Negative values work. It makes the object's speed increase a lot, but in reverse. Set `MaxSpeed` to a negative value to have an object go backward at normal speed. The velocity needs to be negative in the map file too.
+
+### MaxSpeed
+`Float`  
+The maximum speed of the object.  
+Negative values work. It makes the object's speed increase a lot. Set `MaxThrust` to a negative value to have an object go backward at normal speed. The velocity needs to be negative in the map file too.
+
+### RotationalFriction
+`Float`  
+Reduce the value to increase the object's turning ability, at the cost of not being able to go straight line anymore (the object will zig zag the lower the value is). `0` and negative values will make the object spin forever.  
+On vanilla objects, the value is always 20. The turning ability is modified using `MaxAngularAcceleration` instead of `RotationalFriction`.
+
+### MaxAngularAcceleration
+`Float`  
+Increase the value to improve the turning ability of an object.  
+`0` prevents the object from turning, negative values make the object turn the opposite direction.
+
+### Max Dive Pitch
+`Float`  
+The value controls the pitch when the object is on the diving phase.
+If the value is too high, the object will eventually spin on itself.
+
+### Max Climb Pitch
+`Float`  
+The value controls the pitch when the object is on the climbing phase.
+If the value is too high, the object will eventually spin on itself.
+
+### Dive Time
+`Float`  
+The time spent diving. It takes an equal amount of time to climb back.  
+Negative values act the same as `0` : no diving at all.
+
 # COLLISIONDEFINITION
 This section lists all the factories available for the `COLLISIONDEFINITION`, and their properties (name, type, value).
 
