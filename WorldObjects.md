@@ -358,23 +358,23 @@ The size of the damage texture appearing after a bullet hit. The string must be 
 A `DamagePotential` indicates the damages a bullet can do, as well as fire and critical damage chance. A `DamagePotential` has properties for every single material : `Hull Wood`, `Hull ReInforced Wood`, `Hull Iron`, `Sail Cloth`, `Wall Stone` and `Dragon Scale`. Asteroids use the `Wall Stone` material for damages (it's not specified directly, but it makes sense).   
 The `DamagePotential` properties are below.
 
-- **Chance of Critical Damage**  `Float`  
-A probability, between 0 and 1. The game runs fine if the value goes above or below the limit, but it's only logical to no do that.
+    - **Chance of Critical Damage**  `Float`  
+    A probability, between 0 and 1. The game runs fine if the value goes above or below the limit, but it's only logical to no do that.
 
-- **Chance of Fire**  `Float`  
-A probability, between 0 and 1. The game runs fine if the value goes above or below the limit, but it's only logical to no do that.
+    - **Chance of Fire**  `Float`  
+    A probability, between 0 and 1. The game runs fine if the value goes above or below the limit, but it's only logical to no do that.
 
-- **Initial Fire Strength**  `Float`  
-The hitpoints removed by the fire after the 1st tick of damage. The damage is doubled every 6 seconds.  
-The damage can be negative, and the fire will heal the part on fire, restoring its hit points. It is not capped by the max hit points of the part on fire. However, it is capped by the `Int` limit of 2147483647. Heal over this amount and the part will be destroyed.
+    - **Initial Fire Strength**  `Float`  
+    The hitpoints removed by the fire after the 1st tick of damage. The damage is doubled every 6 seconds.  
+    The damage can be negative, and the fire will heal the part on fire, restoring its hit points. It is not capped by the max hit points of the part on fire. However, it is capped by the `Int` limit of 2147483647. Heal over this amount and the part will be destroyed.
 
-- **Damage Lower Bound**  `Float`  
-The lowest damage the bullet can do.  
-The damage can be negative. If negative, the bullet will heal the part hit, restoring its hit points. It is not capped by the max hit points of the part. However, it is capped by the `Int` limit of 2147483647. Heal over this amount and the part will be destroyed.
+    - **Damage Lower Bound**  `Float`  
+    The lowest damage the bullet can do.  
+    The damage can be negative. If negative, the bullet will heal the part hit, restoring its hit points. It is not capped by the max hit points of the part. However, it is capped by the `Int` limit of 2147483647. Heal over this amount and the part will be destroyed.
 
-- **Damage Upper Bound**  `Float`  
-The highest damage the bullet can do.  
-The damage can be negative. If negative, the bullet will heal the part hit, restoring its hit points. It is not capped by the max hit points of the part. However, it is capped by the `Int` limit of 2147483647. Heal over this amount and the part will be destroyed.
+    - **Damage Upper Bound**  `Float`  
+    The highest damage the bullet can do.  
+    The damage can be negative. If negative, the bullet will heal the part hit, restoring its hit points. It is not capped by the max hit points of the part. However, it is capped by the `Int` limit of 2147483647. Heal over this amount and the part will be destroyed.
 
 - **Impact Sound Max Distance**  `Float`  
 Can technically be negative, but it wouldn't make sense, don't you think ?
@@ -683,27 +683,27 @@ The maximum Z amplitude allowed between the 2 points of the lightning bolt.
 - **Meteor Hit Chance Modifier**  `Float`  
 The higher the chance is, the more you'll get hit by meteors if the nebula is set up as a meteor storm.
 
-- **Lightning / Wind / Meteor Damage Potential**  
+- **Lightning / Wind / Meteor DamagePotential**  
 A `DamagePotential` indicates the damages lightning / wind / meteor can do, as well as fire and critical damage chance. A `DamagePotential` has properties for every single material : `Hull Wood`, `Hull ReInforced Wood`, `Hull Iron`, `Sail Cloth`, `Wall Stone` and `Dragon Scale`. Asteroids use the `Wall Stone` material for damages (it's not specified directly, but it makes sense).   
 The `DamagePotential` properties are below.
 
-- **Chance of Critical Damage**  `Float`  
-A probability, between 0 and 1. The game runs fine if the value goes above or below the limit, but it's only logical to no do that.
+    - **Chance of Critical Damage**  `Float`  
+    A probability, between 0 and 1. The game runs fine if the value goes above or below the limit, but it's only logical to no do that.
 
-- **Chance of Fire**  `Float`  
-A probability, between 0 and 1. The game runs fine if the value goes above or below the limit, but it's only logical to no do that.
+    - **Chance of Fire**  `Float`  
+    A probability, between 0 and 1. The game runs fine if the value goes above or below the limit, but it's only logical to no do that.
 
-- **Initial Fire Strength**  `Float`  
-The hitpoints removed by the fire after the 1st tick of damage. The damage is doubled every 6 seconds.  
-The damage can be negative, and the fire will heal the part on fire, restoring its hit points. It is not capped by the max hit points of the part on fire. However, it is capped by the `Int` limit of 2147483647. Heal over this amount and the part will be destroyed.
+    - **Initial Fire Strength**  `Float`  
+    The hitpoints removed by the fire after the 1st tick of damage. The damage is doubled every 6 seconds.  
+    The damage can be negative, and the fire will heal the part on fire, restoring its hit points. It is not capped by the max hit points of the part on fire. However, it is capped by the `Int` limit of 2147483647. Heal over this amount and the part will be destroyed.
 
-- **Damage Lower Bound**  `Float`  
-The lowest damage the lightning / wind / meteor can do.  
-The damage can be negative. If negative, the lightning / wind / meteor will heal the part hit, restoring its hit points. It is not capped by the max hit points of the part. However, it is capped by the `Int` limit of 2147483647. Heal over this amount and the part will be destroyed.
+    - **Damage Lower Bound**  `Float`  
+    The lowest damage the lightning / wind / meteor can do.  
+    The damage can be negative. If negative, the lightning / wind / meteor will heal the part hit, restoring its hit points. It is not capped by the max hit points of the part. However, it is capped by the `Int` limit of 2147483647. Heal over this amount and the part will be destroyed.
 
-- **Damage Upper Bound**  `Float`  
-The highest damage the lightning / wind / meteor can do.  
-The damage can be negative. If negative, the lightning / wind / meteor will heal the part hit, restoring its hit points. It is not capped by the max hit points of the part. However, it is capped by the `Int` limit of 2147483647. Heal over this amount and the part will be destroyed.
+    - **Damage Upper Bound**  `Float`  
+    The highest damage the lightning / wind / meteor can do.  
+    The damage can be negative. If negative, the lightning / wind / meteor will heal the part hit, restoring its hit points. It is not capped by the max hit points of the part. However, it is capped by the `Int` limit of 2147483647. Heal over this amount and the part will be destroyed.
 
 - **NebulaSoundName**  `String`  
 The sound use when a nebula is set up as a nebula in the map file.  
