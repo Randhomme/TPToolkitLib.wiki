@@ -95,7 +95,135 @@ This section lists all the factories available for the `RENDERENTITYDEFINITION`,
 `True` makes the object's visual to be in the background. The object stays on the world map but looks far.
 
 - **Mesh Scene Name**  `String`  
-The name of the mesh scene used. It cannot be empty. Use `'NONE'` to not use any mesh scene.
+The name of the mesh scene used.  
+The name is not case sensitive, and cannot be empty.  
+You can use `'NONE'` to not use any mesh scene, but it might require a little bit of change to the other definitions.
+
+- **Render Effect**  `String`  
+The file name of the render effect used (in `RenderEffects` folder by default). This can change the visual aspect of the object.  
+The value is case sensitive, and cannot be empty.
+
+- **Visible**  `Bool`  
+`True` makes the object visible.
+
+- **Mesh Attribute Manager**  
+The mesh attribute manager is responsible of the association between mesh scene elements (nodes and meshes specifically) and their functionnalities in the game. The mesh attribute manager is a list of `MeshAttributes`.
+
+    - **MeshAttributes - Size**  `Int`  
+    The number of `MeshAttributes` in the mesh attribute manager.  
+    Negative values crash the game.
+
+    - **MeshAttributes - Element**
+
+        - **MeshName**  `String`  
+        The name of the mesh scene element (node or mesh). It should be defined in the mesh scene.  
+        The value is case sensitive and cannot be empty.
+
+        - **MeshAttribute - Size**  `Int`  
+        The number of `MeshAttribute` in the `MeshAttributes` element.  
+        Negative values crash the game.
+
+        - **MeshAttribute - Element**
+
+            - **AttributeName**  `String`  
+            The value must be one of the following string : `'BoardingEffectPoint'`, `'CloakingEffectPoint'`, `'DamageSection'`, `'DockPoint'`, `'EnginePortPlacement'`, `'FlagAttachmentPoint'`, `'FullyCloakedEffectPoint'`, `'GunMuzzlePlacement'`, `'GunPlacement'`, `'GunVerticalPivotPlacement'`, `'MeshHitPoints'`, `'PlayEffect'`, `'TorpedoHomingPoint'`, `'ToweePoint'`, `'TowerPoint'`, `'VolcanoSmoke'`, `'WakePlacement'`  
+            The value is case sensitive and cannot be empty.
+
+            - **DescriptorName**  `String`  
+            A string to describe the node / mesh. It should normally be equal to the `DescriptorName` of the corresponding `MeshAttribute` in the mesh scene.  
+            The value can be an empty string.
+
+            - **AssociationName**  `String`  
+            The association value is different for each value of `AttributeName`.  
+
+                - **BoardingEffectPoint**  
+                Value : `''`
+
+                - **CloakingEffectPoint**  
+                Value : `''`
+
+                - **DamageSection**  
+                Value : `'vitalToShip=[1],vitalToMaxVelocity=[2],vitalToManeuverability=[3],vitalToMission=[4],swappable=[5],material=[6],hitpoints=[7],vitalSectionCoreDamagePercent=[8],criticals=[9],adjacent=[10],debrisMeshScene=[11],debrisFx=[12],destructFx=[13]'`  
+                Use `DamageSection` on meshes only.  
+                The properties are listed below. You can put the properties in the value in any order you want.
+                
+                    1. **vitalToShip**  `Bool`  
+                    `1` for true, anything else for false.  
+                    The value determines if the core takes damage when this part is hit after being destroyed. An object with no vital part is impossible to destroy.  
+                    The value can be omitted (will be set to `0` by default).
+
+                    2. **vitalToMaxVelocity**  `Bool`  
+                    `1` for true, anything else for false.  
+                    The value determines if the max velocity of the object is reduced when this part is destroyed. The reduction depends on how many parts have `vitalToMaxVelocity=1` (around `100/x`% with `x` $\neq$ `0`).  
+                    The value can be omitted (will be set to `0` by default).
+
+                    3. **vitalToManeuverability**  `Bool`  
+                    `1` for true, anything else for false.  
+                    The value determines if the object's maneuvrability will be reduced when this part is destroyed. The reduction depends on how many parts have `vitalToManeuverability=1` (around `100/x`% with `x` $\neq$ `0`).  
+                    The value can be omitted (will be set to `0` by default).
+                    
+                    4. **vitalToMission**  `Bool`  
+                    `1` for true, anything else for false.  
+                    This doesn't really do anything, it's mostly use as a flag for maps (used to determine if a base is destroyed for exemple).  
+                    The value can be omitted (will be set to `0` by default).
+
+                    5. **swappable**  `Bool`  
+                    `1` for true, anything else for false.  
+                    The value determines if the mesh is swapped by the damage mesh when being destroyed.  
+                    The value can be omitted (will be set to `0` by default).
+
+                    6. **material**  `String`  
+                    A non quoted string, used to determine which material is used for the part.  The value needs to be one of the following : `Hull Wood`, `Dragon Scale`, `Hull ReInforced Wood`, `Wall Stone`, `Sail Cloth`, `Hull Iron`.  
+                    If the value is omitted, the material will be set to `Damage Upper Bound: Dragon`, causing the game to crash when firing on this part.
+
+                    7. **hitpoints**  `Int`  
+                    The hit points of the part. The part is destroyed when it reaches `0` from taking positive damages.
+
+                    8. **vitalSectionCoreDamagePercent**  
+                    `Int`  
+                    Sets the percentage of damage taken by the core when this part is hit after being destroyed.  
+                    Negative values act the same as `0`.  
+                    The value can be omitted (will be set to `0` by default).
+
+                    9. **criticals**
+
+                    10. **adjacent**
+
+                    11. **debrisMeshScene**
+
+                    12. **debrisFx**
+
+                    13. **destructFx**
+
+
+                - **DockPoint**  
+
+                - **EnginePortPlacement**  
+
+                - **FlagAttachmentPoint**  
+
+                - **FullyCloakedEffectPoint**  
+
+                - **GunMuzzlePlacement**  
+
+                - **GunPlacement**  
+
+                - **GunVerticalPivotPlacement**  
+
+                - **MeshHitPoints**  
+
+                - **PlayEffect**  
+
+                - **TorpedoHomingPoint**  
+
+                - **ToweePoint**  
+
+                - **TowerPoint**  
+
+                - **VolcanoSmoke**  
+
+                - **WakePlacement**  
+
 
 # PHYSICSDEFINITION
 This section lists all the factories available for the `PHYSICSDEFINITION`, and their properties (name, type, value).
@@ -661,7 +789,7 @@ The file name of the ambien sound, located in the dialogue folder (`Sound/Dialog
 The value is not case sensitive, and can be empty for no sound.
 
 - **Core Damage Section Max HitPoints**  `Int`  
-The max hit points of the island. How the value is used is still a mystery.
+The max hit points of the island's core. When the core reaches 0 hit points from positive damage, the island disappears.
 
 - **AnnounceSighting**  `Bool`  
 Only works when `Race` is set to `Civilian`. This will trigger the "town sighted" dialogue.
