@@ -143,7 +143,7 @@ The mesh attribute manager is responsible of the association between mesh scene 
                 Value : `''`
 
                 - **DamageSection**  
-                Value : `'vitalToShip=[1],vitalToMaxVelocity=[2],vitalToManeuverability=[3],vitalToMission=[4],swappable=[5],material=[6],hitpoints=[7],vitalSectionCoreDamagePercent=[8],criticals=[9],adjacent=[10],debrisMeshScene=[11],debrisFx=[12],destructFx=[13]'`  
+                Value : `'vitalToShip=[a],vitalToMaxVelocity=[b],vitalToManeuverability=[c],vitalToMission=[d],swappable=[e],material=[f],hitpoints=[g],vitalSectionCoreDamagePercent=[h],criticals=[i],adjacent=[j],debrisMeshScene=[k],debrisFx=[l],destructFx=[m]'`  
                 Use `DamageSection` on meshes only.  
                 The properties are listed below. You can put the properties in the value in any order you want.
                 
