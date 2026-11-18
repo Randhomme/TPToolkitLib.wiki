@@ -169,7 +169,7 @@ The mesh attribute manager is responsible of the association between mesh scene 
 
                     5. **swappable**  `Bool`  
                     `1` for true, anything else for false.  
-                    The value determines if the mesh is swapped by the damage mesh when being destroyed.  
+                    The value determines if the mesh is swapped by the damage mesh when being destroyed. When the part is swapped, an explosion effect is played.  
                     The value can be omitted (will be set to `0` by default).
 
                     6. **material**  `String`  
@@ -179,50 +179,104 @@ The mesh attribute manager is responsible of the association between mesh scene 
                     7. **hitpoints**  `Int`  
                     The hit points of the part. The part is destroyed when it reaches `0` from taking positive damages.
 
-                    8. **vitalSectionCoreDamagePercent**  
-                    `Int`  
+                    8. **vitalSectionCoreDamagePercent**  `Int`  
                     Sets the percentage of damage taken by the core when this part is hit after being destroyed.  
                     Negative values act the same as `0`.  
                     The value can be omitted (will be set to `0` by default).
 
-                    9. **criticals**
+                    9. **criticals**  `String`  
+                    Sets the critical systems of this part. How it is used in the game is still unsure.  
+                    The value is a non quoted string with all the critical systems, separated by a `+`. Each critical system must be one of the following non quoted string : `Cargo Hold`, `Power Transformer Guns`, `Power Transformer Engines`, `Rudder Linkage`, `Spotter Equitment`, `MaxVelocity`, `Munnitions`, `Lower Deck Guns`, `Cloaking Generator`.  
+                    Each critical system name is case sensitive, and if one of them is invalid, it will be replaced by `vitalToShip`, causing the game to crash at some point.  
+                    The value can be omitted, resulting in no critical system.
 
-                    10. **adjacent**
+                    10. **adjacent**  `String`  
+                    Sets the adjacent parts from the current part. When the part is destroyed, each adjacent part will take 40% of damage (based on their own material). A part can technically be adjacent of itself, but it doesn't do anything since the hit points will be stuck at 0.  
+                    The value is a non quoted string with all the adjacent meshes name separated by a `+`. Each mesh name is case sensitive. If an adjacent part is not a valid mesh, it will be ignored.  
+                    The value can be omitted, resulting in no adjacent part.
 
-                    11. **debrisMeshScene**
+                    11. **debrisMeshScene**  `String`  
+                    Sets the mesh scene used as a debris, when the part is destroyed. The way the debris part floats (or sink) depends on the part's material (`Sail Cloth` makes it float, `Hull Wood` makes it sink for exemple).  
+                    The value is not case sensitive, but needs to be a valid mesh scene. If the value is set, the part needs a valid `debrisFx` effect.  
+                    The value can be omitted, resulting in no debris mesh scene at all.
 
-                    12. **debrisFx**
+                    12. **debrisFx**  `String`  
+                    Sets an effect to play on the `debrisMeshScene`. The effect will follow the position of the falling mesh scene.  
+                    The value is case sensitive, and needs to be a valid effect.  
+                    The value can be omitted only if there is no `debrisMeshScene`, resulting in no effect at all.
 
-                    13. **destructFx**
-
+                    13. **destructFx**  
+                    The value is an object in the following format : `{ Effect Time Value ( X Y Z ) }`.  
+                    `Time` is the value, in second, when the part explodes. The time should be equal (or close from below) to the animation time defined in the mesh scene.  
+                    `Value` doesn't seem to do anything, but it's always `Time + 0.2`.  
+                    `( X Y Z )` is the position of the effect (position is Y up Z forward).  
+                    The value can be omitted.
 
                 - **DockPoint**  
+                Value : `'Animation'`  
+                The value can be an animation name from the mesh scene. The animation will play when docking at this specific dock point.  
+                The object needs to be an island for the animation to play.  
+                The value is case sensitive and can be empty (no animation will be played).
 
                 - **EnginePortPlacement**  
+                Value : `'EffectName'`  
+                The value is the name of the effect used as an engine.  
+                The value is case sensitive, and cannot be empty.
 
                 - **FlagAttachmentPoint**  
+                Value `''`
 
                 - **FullyCloakedEffectPoint**  
+                Value : `''`
 
                 - **GunMuzzlePlacement**  
+                Value : `''`
 
                 - **GunPlacement**  
+                Value : `'GunName,Rotation,Bank'`
+
+                    - **GunName**  `String`  
+                    The value is a non quoted string. It's the type of the world object, used as a gun.  
+                    The value is case sensitive, and cannot be empty.
+
+                    - **Rotation**  `Int`  
+                    The amplitude, in degree, of the gun's rotation (starts from the original angle of the gun).  
+                    The value can be negative, but it will make the gun glitch a little bit.  
+                    The value cannot be omitted.
+
+                    - **Bank**  `String`  
+                    The value is a non quoted string, with the format `Bank` followed by a number (`Bank12` for exemple).  
+                    The number should be between `0` and `79`. Lower than 0 or higher than 79 might work, but will be placed in a corner.  
+                    The bank cannot be omitted. 
 
                 - **GunVerticalPivotPlacement**  
+                Value : `''`
 
                 - **MeshHitPoints**  
+                Value : `'WorldObject'`  
+                This value doesn't seem to do anything, but some vanilla world objects use it.
 
                 - **PlayEffect**  
+                Value : `'EffectName'`  
+                The value is the name of the effect played.  
+                The value is case sensitive and cannot be empty.
 
                 - **TorpedoHomingPoint**  
+                Value : `''`
 
                 - **ToweePoint**  
+                Value : `''`
 
                 - **TowerPoint**  
+                Value : `''`
 
                 - **VolcanoSmoke**  
+                Value : `''`
 
                 - **WakePlacement**  
+                Value : `'EffectName'`  
+                The value is the name of the effect used as wake.  
+                The value is case sensitive and cannot be empty.
 
 
 # PHYSICSDEFINITION
