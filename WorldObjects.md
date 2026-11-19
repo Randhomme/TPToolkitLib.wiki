@@ -585,7 +585,9 @@ The sound name is not case sensitive, and can be an empty string.
 The sound of the bullet when traveling. The sound name is not case sensitive, and can be an empty string.
 
 - **Lifetime**  `Float`  
-The time before the bullet disappear. Negative values have the same effect as 0 (the bullet instantly disappear).
+The time before the bullet disappear.  
+Negative values have the same effect as 0 (the bullet instantly disappear).  
+The value can be omitted, resulting in a infinite bullet lifetime.
 
 ## CrewCustomInfoFactory
 
