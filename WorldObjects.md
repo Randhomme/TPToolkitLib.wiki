@@ -510,7 +510,7 @@ Negative values work : a ship will be repeled from the black hole if the magnitu
 
 - **Radius**  `Float`  
 The radius of the area from which objects are pulled to the center of the black hole. The "destruction" area's radius is `Radius / 4`.  
-Negative radius doesn't really work, the black hole is still physicially and visually there, but doesn't do anything (and the visual effect is a glitch a little bit)
+Negative radius doesn't really work, the black hole is still physicially and visually there, but doesn't do anything (and the visual effect is glitched a little bit)
 
 - **VortexEffectName**  `String`  
 The name of the effect used by the black hole. It's case sensitive, and cannot be empty, or the game will crash.
