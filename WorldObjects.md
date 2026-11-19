@@ -491,7 +491,7 @@ This section lists all the factories available for the `CUSTOMINFODEFINITION`, a
 
 - **Max Hit Points**  `Int`  
 The hit points of the asteroid before being destroyed. Negative value works.  
-The asteroid is only destroyed when taking a positive amount of damage higher than its current hit points.
+The asteroid is only destroyed when reaching 0 hit points while taking positive damage.
 
 - **WorldObject To Create Upon Death 0-9**  `String`  
 A `WorldObject` type, or an empty string. It's case sensitive. The specified `WorldObject` needs `CUSTOMINFODEFINITION` to be `AsteroidCustomInfoFactory`, otherwise nothing will happen.
