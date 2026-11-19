@@ -572,7 +572,7 @@ Can technically be negative, but it wouldn't make sense, don't you think ?
 Can technically be negative, but it wouldn't make sense, don't you think ?
 
 - **RicochetSound: "Material"**  `String`  
-There is a ricochet sound for every single material : `Hull Wood`, `Hull ReInforced Wood`, `Hull Iron`, `Sail Cloth`, `Wall Stone` and `Dragon Scale`. The sound file is located in `Sound/SoundEffects` by default.  
+There is a ricochet sound for every single material : `Hull Wood`, `Hull ReInforced Wood`, `Hull Iron`, `Sail Cloth`, `Wall Stone` and `Dragon Scale`. The sound file is located in the sound effects folder (`Sound/SoundEffects` by default).  
 Asteroids use the `Wall Stone` material for the ricochet sound (it's not specified directly, but it makes sense).  
 The sound name is not case sensitive, and can be an empty string.
 
