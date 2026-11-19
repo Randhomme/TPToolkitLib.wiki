@@ -516,7 +516,8 @@ Negative radius doesn't really work, the black hole is still physicially and vis
 The name of the effect used by the black hole. It's case sensitive, and cannot be empty, or the game will crash.
 
 - **AmbientSoundMaxDistance**  `Float`  
-The distance from which you hear the black hole sound.
+The distance from which you hear the black hole sound.  
+Negative values are allowed, but act the same as `0`.
 
 - **AmbientSoundName**  `String`  
 The filename of the sound in `Sound/Dialogue` (yes it's a dialogue) used by the black hole. It is not case sensitive. Leave it empty for no sound.
