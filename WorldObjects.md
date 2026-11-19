@@ -577,12 +577,13 @@ Asteroids use the `Wall Stone` material for the ricochet sound (it's not specifi
 The sound name is not case sensitive, and can be an empty string.
 
 - **ImpactSounds "Material"**  `String`  
-There are up to 5 different sound playing on bullet impact for every single material : `Hull Wood`, `Hull ReInforced Wood`, `Hull Iron`, `Sail Cloth`, `Wall Stone` and `Dragon Scale`. A sound . The sound file is located in `Sound/SoundEffects` by default.  
+There are up to 5 different sound playing on bullet impact for every single material : `Hull Wood`, `Hull ReInforced Wood`, `Hull Iron`, `Sail Cloth`, `Wall Stone` and `Dragon Scale`. A sound . The sound file is located in the sound effects folder (`Sound/SoundEffects` by default).  
 Asteroids use the `Wall Stone` material for the impact sound (it's not specified directly, but it makes sense).  
 The sound name is not case sensitive, and can be an empty string.
 
 - **Travel Sound**  `String`  
-The sound of the bullet when traveling. The sound name is not case sensitive, and can be an empty string.
+The file name of the sound used when the bullet is traveling. The sound file is located in the sound effects folder (`Sound/SoundEffects` by default).  
+The sound name is not case sensitive, and can be an empty string.
 
 - **Lifetime**  `Float`  
 The time before the bullet disappear.  
