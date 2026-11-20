@@ -599,7 +599,8 @@ The value needs to be one of the following :
 Anything else will probably make your crew member invisible.
 
 - **Point Value**  `Int`  
-The victory point price of the crew member.
+The victory point price of the crew member.  
+Negative values work, it will give you back victory points.
 
 - **Crew Name String ID**  `String`  
 The name of the crew member. It needs to be a defined string in the headers and has a translated text in the strings `.txt` you are using.  
@@ -609,7 +610,8 @@ The value is case sensitive, and cannot be empty.
 `True` makes the skill usable in the game. Any other value disables the skill.
 
 - **"SkillName" Skill Ability Value**  `Int`  
-The value of the skill. The limit is **not** 10. For exemple, you can make a ship absurdly fast by having the `Engineering Skill Ability Value` set to 100.
+The value of the skill. The limit is **not** 10. For exemple, you can make a ship absurdly fast by having the `Engineering Skill Ability Value` set to 100.  
+Negative values work (you can make a Torpedo ship go backward with `Engineering Skill Ability Value` set to -100).
 
 - **Talking Head Texture**  `String`  
 The texture used by the crew member. It needs to be defined in the hud file (`hud.hdt` by default).  
