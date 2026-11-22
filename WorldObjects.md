@@ -649,7 +649,8 @@ Doesn't work. The dragon dialogue will always play no matter what.
 Doesn't work. The dragon dialogue will always play no matter what.
 
 - **Sound Distance**  `Float`  
-The distance from which you can hear the sound.
+The distance from which you can hear the sound.  
+Negative values are allowed, but act the same as `0`.
 
 ## EnergyNetCustomInfoFactory
 It has all the properties of `BulletCustomInfoFactory`, and 2 additional properties.
