@@ -684,6 +684,10 @@ Negative values work : a ship will be repeled from the gravital charge if the ma
 - **Radius**  `Float`  
 The radius of the effect area. Negative value doesn't do anything, it acts like 0.
 
+- **Duration**  `Float`  
+The duration of the grav charge effect.  
+Negative values act the same as 0.
+
 ## GunCustomInfoFactory
 
 - **BulletTypeName_Primary**  `String`  
