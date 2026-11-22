@@ -664,10 +664,12 @@ A value between 0 and 1. The formula is probably `Energy = Energy - Energy * Per
 ## EtheriumCurrentCustomInfoFactory
 
 - **Magnitude**  `Float`  
-The strength of the current.
+The strength of the current.  
+Negative values pull the objects in the opposite direction.
 
 - **Radius**  `Float`  
-The length of the current.
+The length of the current.  
+Negative values act the same as 0.
 
 ## GrapplingHarpoonCustomInfoFactory
 It has all the properties of `BulletCustomInfoFactory`. Nothing more, nothing less.
