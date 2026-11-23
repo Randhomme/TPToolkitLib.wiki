@@ -788,17 +788,17 @@ Negative values seem to work the same as positive value (go further into the neg
 
 - **MaximumRange_RicochetFactor**  `Float`  
 The ricochet factor when the gun is in the `MaximumRange_Range`.  
-The lower the value is, the lower the chance of a ricochet is. The ricochet chance is still material dependent (it will never occur on sail material for exemple).  
+The lower the value is, the lower the chance of a ricochet is. The ricochet chance is still material dependent (higher on iron than on sail).  
 For reference, the gattling gun has a ricochet factor of `0.000000` (doesn't bounce off from wood very often, iron is a different story however).
 
 - **LongRange_RicochetFactor**  `Float`  
 The ricochet factor when the gun is in the `LongRange_Range`.  
-The lower the value is, the lower the chance of a ricochet is. The ricochet chance is still material dependent (it will never occur on sail material for exemple).  
+The lower the value is, the lower the chance of a ricochet is. The ricochet chance is still material dependent (higher on iron than on sail).  
 For reference, the gattling gun has a ricochet factor of `0.000000` (doesn't bounce off from wood very often, iron is a different story however).
 
 - **EffectiveRange_RicochetFactor**  `Float`  
 The ricochet factor when the gun is in the `EffectiveRange_Range`.  
-The lower the value is, the lower the chance of a ricochet is. The ricochet chance is still material dependent (it will never occur on sail material for exemple).  
+The lower the value is, the lower the chance of a ricochet is. The ricochet chance is still material dependent (higher on iron than on sail).  
 For reference, the gattling gun has a ricochet factor of `0.000000` (doesn't bounce off from wood very often, iron is a different story however).
 
 - **Victory Point Cost**  `Int`  
