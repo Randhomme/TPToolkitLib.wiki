@@ -905,15 +905,16 @@ The `DamagePotential` properties are below.
     The damage can be negative. If negative, the lightning / wind / meteor will heal the part hit, restoring its hit points. It is not capped by the max hit points of the part. However, it is capped by the `Int` limit of 2147483647. Heal over this amount and the part will be destroyed.
 
 - **NebulaSoundName**  `String`  
-The sound use when a nebula is set up as a nebula in the map file.  
+The sound used when a nebula is set up as a nebula in the map file. It's located in the dialogue folder (`Sound/Dialogue` by default).  
 The value is not case sensitive, and can be empty for no sound.
 
 - **SolarStormSoundName**  `String`  
-The sound use when a nebula is set up as a solar storm in the map file.  
+The sound used when a nebula is set up as a solar storm in the map file. It's located in the dialogue folder (`Sound/Dialogue` by default).  
 The value is not case sensitive, and can be empty for no sound.
 
 - **MeteorShowerSoundName**  `String`  
-The sound use when a nebula is set up as a meteor shower in the map file. The sound only plays when you are inside the meteor shower. When you are outside of the meteor storm, the sound `MeteorStorm_Outside` will play (it's hardcoded in the exe).  
+The sound used when a nebula is set up as a meteor shower in the map file. It's located in the dialogue folder (`Sound/Dialogue` by default).  
+The sound only plays when you are inside the meteor shower. When you are outside of the meteor storm, the sound `MeteorStorm_Outside` will play (it's hardcoded in the exe).  
 The value is not case sensitive, and can be empty for no sound inside the meteor storm.
 
 ## NovaMortarCustomInfoFactory
