@@ -878,7 +878,8 @@ The maximum Z amplitude allowed between the 2 points of the lightning bolt.
 Negative values work the same as positive, but backward.
 
 - **Meteor Hit Chance Modifier**  `Float`  
-The higher the chance is, the more you'll get hit by meteors if the nebula is set up as a meteor storm.
+The higher the chance is, the more you'll get hit by meteors if the nebula is set up as a meteor storm.  
+Negative values do the same as `0`.
 
 - **Lightning / Wind / Meteor DamagePotential**  
 A `DamagePotential` indicates the damages lightning / wind / meteor can do, as well as fire and critical damage chance. A `DamagePotential` has properties for every single material : `Hull Wood`, `Hull ReInforced Wood`, `Hull Iron`, `Sail Cloth`, `Wall Stone` and `Dragon Scale`. Asteroids use the `Wall Stone` material for damages (it's not specified directly, but it makes sense).   
