@@ -870,10 +870,12 @@ It has all the properties of `BulletCustomInfoFactory`. Nothing more, nothing le
 This value doesn't seem to work.
 
 - **Minimum Lightning Bolt Length**  `Float`  
-The minimum length of the lightning bolt.
+The minimum length of the lightning bolt.  
+Negative values do the same as `0`.
 
 - **Maximum Lightning Spawn Point Z Amplitude**  `Float`  
-The maximum Z amplitude allowed between the 2 points of the lightning bolt.
+The maximum Z amplitude allowed between the 2 points of the lightning bolt.  
+Negative values work the same as positive, but backward.
 
 - **Meteor Hit Chance Modifier**  `Float`  
 The higher the chance is, the more you'll get hit by meteors if the nebula is set up as a meteor storm.
