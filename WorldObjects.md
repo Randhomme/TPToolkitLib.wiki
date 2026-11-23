@@ -946,7 +946,8 @@ Anything else will make the ship unselectable in open fleet maps.
 `True` makes the dock points active on the ship.
 
 - **Number of lifeboats**  `Int`  
-The number of lifeboats created when the ship is destroyed. Only works in campaign maps.
+The number of lifeboats created when the ship is destroyed. Only works if the `Set Lifeboat Creation State` rule action is used in the map file.  
+Negative values do the same as `0`.
 
 - **Is Lifeboat**  `Bool`  
 `True` makes the ship acts as a lifeboat. The ship can be picked up by other ships, is friendly to everyone and can't be targeted as an enemy. The ship also can't be in a team in an open fleet map. If you try, the ship will spawn at the center of the map and won't be playable.
