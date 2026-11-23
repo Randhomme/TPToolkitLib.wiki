@@ -879,6 +879,7 @@ Negative values work the same as positive, but backward.
 
 - **Meteor Hit Chance Modifier**  `Float`  
 The higher the chance is, the more you'll get hit by meteors if the nebula is set up as a meteor storm.  
+The highest logical value is probably `100`. A value bigger than this seems to reduce (or even completely cancels) the chance of getting hit.  
 Negative values do the same as `0`.
 
 - **Lightning / Wind / Meteor DamagePotential**  
