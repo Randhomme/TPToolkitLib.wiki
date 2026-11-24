@@ -678,7 +678,7 @@ It has all the properties of `BulletCustomInfoFactory`. Nothing more, nothing le
 It has all the properties of `BulletCustomInfoFactory`, and 3 additional properties.
 
 - **Magnitude**  `Float`  
-The higher the value is, the harder the garvital charge pulls the objects in. An object with a mass higher than the magnitude won't be pulled in.  
+The higher the value is, the harder the gravital charge pulls the objects in. An object with a mass higher than the magnitude won't be pulled in.  
 Negative values work : a ship will be repeled from the gravital charge if the magnitude is negative.
 
 - **Radius**  `Float`  
@@ -999,3 +999,64 @@ However, the ship needs at least 1 Captain, 1 First Mate, and 1 Gunner per gun (
 - **Repair Effect Name**  `String`  
 The name of the effect that plays when repairing the ship at an island.  
 The value is case sensitive and cannot be empty.
+
+## ShipDebrisCustomInfoFactory
+
+- **LifeTimeMin**  `Float`  
+The minimum life time of the floating debris.  
+A value higher than `LifeTimeMax` will work, and it seems like the two values are inverted.  
+Negative values do the same as `0`.
+
+- **LifeTimeMax**  `Float`  
+The minimum life time of the floating debris.  
+A value lower than `LifeTimeMin` will work, and it seems like the two values are inverted.  
+Negative values do the same as `0`.
+
+## SpaceAnimalCustomInfoFactory
+
+- **Selected Indicator Percentage Of Radius**  `Float`  
+At a certain distance, the game draws a picking sphere around the object, to make it easier to target with the mouse. This value defines the percentage of the sphere radius used to actually target the object.  
+Negative values work the same as positive values. `0` is the same as targeting the meshes hitbox.
+
+- **Distance to Start Sphere Picking**  `Float`  
+The distance from which the picking sphere is active. When the distance from the object is closer than this value, the sails of the object becomes semi transparent if needed.  
+Negative values work, but you can't techically be closer to the object than `0`.
+
+- **ShortestTimeBetweenSounds**  `Float`  
+The shortest time, in second, between sounds. Negative value acts like 0.
+
+- **LongestTimeBetweenSounds**  `Float`  
+The shortest time, in second, between sounds. Negative value acts like 0.
+
+- **Sound_0-9**  `String`  
+There are 9 sounds that can be played. Each value is the filename of a sound located in the SoundEffects folder (`Sound/SoundEffects` by default). The sound selection is random.  
+Each value is not case sensitive. Leave a value empty for no sound.
+
+- **Report spotting**  `Bool`  
+`True` makes the spotter report the space animal.  
+Only works when `Report type` is set to `SPOTTER_WHALES`.
+
+- **Report type**  `String`  
+Defines which speech the spotter will use when reporting the space animal.  
+The only working value is `SPOTTER_WHALES`.
+
+- **Sound Distance**  `Float`  
+The distance from which you can hear the sound.  
+Negative values are allowed, but act the same as `0`.
+
+## StarMortarCustomInfoFactory
+It has all the properties of `BulletCustomInfoFactory`, and 3 additional properties.
+
+- **Magnitude**  `Float`  
+The higher the value is, the harder the star mortar repels the objects out. An object with a mass higher than the magnitude won't be repeled.  
+Negative values work : a ship will be pulled from the star mortar if the magnitude is negative.
+
+- **MaxRadius**  `Float`  
+The radius of the effect area. Negative value doesn't do anything, it acts like 0.
+
+- **Duration**  `Float`  
+The name is misleading : the value sets the time the star mortar effect takes to reach the max radius. It doesn't work the same way as grav charge.  
+Negative values act the same as 0.
+
+## TorpedoCustomInfoFactory
+It has all the properties of `BulletCustomInfoFactory`. Nothing more, nothing less.
