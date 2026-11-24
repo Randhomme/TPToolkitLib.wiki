@@ -313,10 +313,12 @@ Increase the value to improve the turning ability of an object.
 The center of mass of the object. It's best to leave it to `( 0.000000, 0.000000, 0.000000 )`, otherwise the object will drift following the vector direction. The mine will visually stay still, but it will actually be gone (until it leaves the map for good).
 
 - **Mass**  `Float`  
-The mass of the object. It doesn't have any effect on the mine acceleration and damage.
+The mass of the object. It doesn't have any effect on the mine acceleration and damage.  
+The value can be negative or even equals to `0`.
 
 - **Maximum speed**  `Float`  
-The maximum speed the mine can reach when chasing a ship.
+The maximum speed the mine can reach when chasing a ship.  
+Negative values do the same as `0`.
 
 ## ProjectilePhysics
 
