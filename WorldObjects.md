@@ -97,7 +97,7 @@ This section lists all the factories available for the `RENDERENTITYDEFINITION`,
 - **Mesh Scene Name**  `String`  
 The name of the mesh scene used.  
 The name is not case sensitive, and cannot be empty.  
-You can use `'NONE'` to not use any mesh scene, but it might require a little bit of change to the other definitions.
+You can use `'NONE'` to not use any mesh scene, but it might require a little bit of change to the other definitions, otherwise the game will crash.
 
 - **Render Effect**  `String`  
 The file name of the render effect used (in `RenderEffects` folder by default). This can change the visual aspect of the object.  
